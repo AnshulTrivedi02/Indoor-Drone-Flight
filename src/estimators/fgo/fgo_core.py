@@ -22,6 +22,16 @@ def _tsmap(d):
     return m
 
 
+# ATTRIBUTION DIAGNOSTICS (ruling 2026-10-10 item 12; OFF by default, unset = the corrected model). Never in results.
+#   ATTRIB_FGO_OLD_BINIT=1     reverts the noise correction (2544585): biasAccOmegaInt = diag(0.2^2 x3, 0.043633^2 x3)
+#   ATTRIB_FGO_UNGATED_CAP=1   reverts the yaw-cap gate (8dfb035): the 0.5 rad cap on EVERY keyframe, no gate recursion
+import os as _os, sys as _sys
+ATTRIB_OLD_BINIT = bool(_os.environ.get("ATTRIB_FGO_OLD_BINIT"))
+ATTRIB_UNGATED_CAP = bool(_os.environ.get("ATTRIB_FGO_UNGATED_CAP"))
+if ATTRIB_OLD_BINIT or ATTRIB_UNGATED_CAP:
+    print(f"[fgo_core] ATTRIBUTION DIAGNOSTIC: old_binit={ATTRIB_OLD_BINIT} ungated_cap={ATTRIB_UNGATED_CAP}", file=_sys.stderr)
+
+
 def make_pim_params():
     p = PreintegrationCombinedParams.MakeSharedU(9.81)           # ENU Z-up, +9.81 at rest
     p.setAccelerometerCovariance(np.eye(3) * 1.53125e-3)         # NSE*sqrt(dt), FGO §5
@@ -32,6 +42,9 @@ def make_pim_params():
     # ZERO (user ruling 2026-10-09, METHODOLOGY "FGO noise-model correction"; D18 MODEL CORRECTION): in GTSAM 4.2.1
     # CombinedImuFactor::integrateMeasurement (CombinedImuFactor.cpp:138-163) adds biasAccOmegaInt as extra IMU white
     # noise at EVERY sample, not as an initial bias covariance. EKF3's initial bias sigmas stay in the B(0) prior only.
+    if ATTRIB_OLD_BINIT:                                         # ATTRIBUTION DIAGNOSTIC only: the pre-2544585 value
+        p.setBiasAccOmegaInit(np.diag([0.2**2]*3 + [0.043633**2]*3))
+        return p
     p.setBiasAccOmegaInit(np.zeros((6, 6)))
     return p
 
@@ -156,7 +169,11 @@ class FGO:
         # (gate-only recursion: last keyframe's filtering cov + this IMU factor, before range/flow/forward) > 0.04 rad^2.
         i_yawcap = None
         cap_on = not getattr(self, "no_yawcap", False)   # F3b / after a tag re-anchor: off
-        if cap_on and t - self.t_yawchk >= YAW_DT:
+        if cap_on and ATTRIB_UNGATED_CAP:              # pre-8dfb035 rule, verbatim (diagnostic only): every keyframe
+            self.n_yaw_check += 1; self.n_yaw_fire += 1
+            i_yawcap = g.size()
+            g.add(F.yaw_prior_factor(self.yaw_noise, X(k), Xk.rotation().yaw()))
+        elif cap_on and t - self.t_yawchk >= YAW_DT:
             self.t_yawchk = t
             tr = self._att_trace_pred(g, km1, k, Xk, Vk)
             fire = bool(tr > ATT_VAR_GATE)
@@ -201,7 +218,7 @@ class FGO:
             Pw = Rk @ self.cov_prev[3:6, 3:6] @ Rk.T          # body-frame translation tangent -> world
             Hy = F._jac_pose(lambda p_, v_, b_: np.array([p_.rotation().yaw()]), est.atPose3(X(k)), None, None, 1)
             self.cov_log.append((t, Pw[0, 0], Pw[0, 1], Pw[1, 1], float(Hy @ self.cov_prev[0:6, 0:6] @ Hy.T)))
-        elif cap_on:
+        elif cap_on and not ATTRIB_UNGATED_CAP:
             self.cov_gate = self._posterior_cov(g, est, km1, k, prior=self.cov_gate)
         self.prev_pose = est.atPose3(X(k)); self.prev_vel = est.atVector(V(k)); self.prev_bias = est.atConstantBias(B(k))
         self.pim.resetIntegrationAndSetBias(self.prev_bias)

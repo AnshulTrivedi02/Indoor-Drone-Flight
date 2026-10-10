@@ -24,6 +24,15 @@ TRIAL = sys.argv[1]
 ARM = sys.argv[2] if len(sys.argv) > 2 else None
 assert ARM in (None,) + FWD_ARMS, ARM
 BAG = os.path.expanduser(f"~/thesis_data/trials/{TRIAL}/bag")
+# UKF_BAG_ROOT (as the FGO's FGO_BAG_ROOT; off by default): read the bag from <root>/<trial> (e.g. a scratch copy of a
+# packed bag). Every other input is still read from the trial directory.
+if os.environ.get("UKF_BAG_ROOT"):
+    BAG = os.path.join(os.environ["UKF_BAG_ROOT"], TRIAL)
+# ATTRIBUTION DIAGNOSTIC (ruling 2026-10-10 item 12; OFF by default): ATTRIB_UKF_RAW_DEROT=1 reverts the derotation
+# correction (600b1d1): the flow is derotated with the RAW gyro average, as before 2026-10-09. Never in results.
+ATTRIB_RAW_DEROT = bool(os.environ.get("ATTRIB_UKF_RAW_DEROT"))
+if ATTRIB_RAW_DEROT:
+    print("[ukf_replay] ATTRIBUTION DIAGNOSTIC: raw-gyro flow derotation (ATTRIB_UKF_RAW_DEROT)", file=sys.stderr)
 FV = f_variant()     # offline F-test variants (all off by default)
 import apin          # input-path diagnostic (2026-10-08): env UKF_APIN, OFF by default (unset = unchanged path)
 APIN = apin.mode()
@@ -160,7 +169,7 @@ for t, kind, d in ev:
         # MODEL CORRECTION (ruling 2026-10-08, METHODOLOGY "UKF flow derotation: the bias-corrected rate is ADOPTED"):
         # derotate with the gyro average minus the UKF's own gyro-bias estimate (delta form -> rate: bg / DT_STEP),
         # as EKF3, the FGO and the flying port do. Formerly the UKF_APIN=biascorr diagnostic; the raw rate is gone.
-        omega_flow = omega_flow - x[U.BG_SLICE] / DT_STEP
+        omega_flow = omega_flow - (0.0 if ATTRIB_RAW_DEROT else x[U.BG_SLICE] / DT_STEP)
         if len(d) == 4:                           # UKF_APIN flow: EKF3's derotation gyro (bodyRate, FLU x/y; already
             omega_flow = np.array([d[3][0], d[3][1], omega_flow[2]])   # bias-corrected by EKF3, so not corrected again)
         if DUMP and valid and inlier > 0:

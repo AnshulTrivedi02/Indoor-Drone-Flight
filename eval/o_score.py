@@ -17,8 +17,12 @@ from pymavlink import mavutil
 from rosbags.rosbag2 import Reader
 from rosbags.typesys import Stores, get_typestore
 
-ap = argparse.ArgumentParser(); ap.add_argument("trial"); ap.add_argument("--json"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("trial"); ap.add_argument("--json")
+# --est-root R (DIAGNOSTIC, off by default; attribution study 2026-10-10): read room_ukf*/room_fgo from R/<trial>/ (a
+# scratch UKF_OUT_ROOT / FGO_OUT_ROOT) instead of the trial directory. Bag, logs, ardupilot.bin, gnss.npz: unchanged.
+ap.add_argument("--est-root"); a = ap.parse_args()
 D = os.path.expanduser(f"~/thesis_data/trials/{a.trial}")
+E = os.path.join(a.est_root, a.trial) if a.est_root else D
 ts = get_typestore(Stores.ROS2_JAZZY); G, TR = [], []
 with Reader(f"{D}/bag") as rd:
     cs = {c.topic: c for c in rd.connections}
@@ -57,8 +61,8 @@ while True:
 tracks = {"EKF3 live": np.array(k1)}
 for name, p in (("UKF live", "room_ukf/ukf_live.tum"), ("RTS-UKF (hindsight)", "room_ukf/ukf_rts.tum"), ("RTS-UKF (hindsight, cap-free forward pass)", "room_ukf_rtsnocap/ukf_rts.tum"),
                 ("FGO live", "room_fgo/fgo_live.tum"), ("FGO hindsight (whole-flight batch)", "room_fgo/fgo_batch.tum")):
-    if os.path.exists(f"{D}/{p}"):
-        x = np.loadtxt(f"{D}/{p}", ndmin=2); tracks[name] = x[:, :3]
+    if os.path.exists(f"{E}/{p}"):
+        x = np.loadtxt(f"{E}/{p}", ndmin=2); tracks[name] = x[:, :3]
 
 
 def herr(T):
@@ -92,7 +96,7 @@ gates = {"G1": all(k in mk for k in need) and n_off == 1 and n_on == 1,
          "G3_using_gps_5s_before_off": float(k4[wb, 4].mean()) if wb.any() else 0.0}
 gates["G3"] = gates["G3_using_gps_5s_before_off"] == 1.0
 for nm in ("room_ukf", "room_fgo"):
-    st = json.load(open(f"{D}/{nm}/stats.json"))
+    st = json.load(open(f"{E}/{nm}/stats.json")) if os.path.exists(f"{E}/{nm}/stats.json") else json.load(open(f"{D}/{nm}/stats.json"))
     gates[f"G4_{nm}"] = bool(st["t_anchor"] is not None and st["t_anchor"] < T_OFF and st.get("n_gnss_fused", st.get("n_gnss_factors", 0)) > 0)
 gates["PASS"] = all(gates[k] for k in ("G1", "G2", "G3", "G4_room_ukf", "G4_room_fgo"))
 out["gates"] = gates; print("gates:", gates)

@@ -56,6 +56,12 @@ def make_params(dt=0.0125):
 # CHOL_STATS. If every rung fails the pre-existing eigen-clip fallback is kept (the port instead skips the step).
 CHOL_JITTER_LADDER = (0.0, 1e-12, 1e-9, 1e-6)
 CHOL_STATS = {"calls": 0, "retry": 0, "eig_fallback": 0}
+# ATTRIBUTION DIAGNOSTIC (ruling 2026-10-09/10 item 12; OFF by default, unset = the corrected rule above): env
+# ATTRIB_UKF_OLD_JITTER=1 restores the pre-47de1ca rule (1e-12*I on EVERY call, eigen-clip on failure). Never in results.
+import os as _os
+ATTRIB_OLD_JITTER = bool(_os.environ.get("ATTRIB_UKF_OLD_JITTER"))
+if ATTRIB_OLD_JITTER:
+    print("[ukf_core] ATTRIBUTION DIAGNOSTIC: old unconditional 1e-12 jitter (ATTRIB_UKF_OLD_JITTER)", file=sys.stderr)
 
 
 def _sigma_points(x, P, p):
@@ -64,7 +70,13 @@ def _sigma_points(x, P, p):
     Psym = 0.5*(P + P.T)
     CHOL_STATS["calls"] += 1
     S = None
-    for k, jit in enumerate(CHOL_JITTER_LADDER):
+    if ATTRIB_OLD_JITTER:                    # pre-correction rule, verbatim (diagnostic only); skips the ladder below
+        Psym = Psym + 1e-12*np.eye(N)
+        try:
+            S = np.linalg.cholesky(c * Psym)
+        except np.linalg.LinAlgError:
+            pass                             # -> the eigen-clip fallback below, on c*Psym (jitter included), as before
+    for k, jit in enumerate(CHOL_JITTER_LADDER if not ATTRIB_OLD_JITTER else ()):
         try:
             S = np.linalg.cholesky(c * (Psym + jit*np.eye(N)) if jit else c * Psym)
         except np.linalg.LinAlgError:

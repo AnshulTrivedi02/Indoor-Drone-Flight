@@ -37,6 +37,9 @@ APIN = apin.mode()
 # UKF_OUT_ROOT (as the FGO's FGO_OUT_ROOT; off by default): write to <root>/<trial>/room_ukf.../ instead of the trial
 # directory. Inputs are still read from the trial directory D.
 D = os.path.expanduser(f"~/thesis_data/trials/{TRIAL}")
+ATTRIB_RAW_DEROT = bool(os.environ.get("ATTRIB_UKF_RAW_DEROT"))   # ATTRIBUTION DIAGNOSTIC, OFF by default (ukf_replay.py)
+if ATTRIB_RAW_DEROT:
+    print("[room_ukf_replay] ATTRIBUTION DIAGNOSTIC: raw-gyro flow derotation (ATTRIB_UKF_RAW_DEROT)", file=sys.stderr)
 OUT = (os.path.join(os.environ["UKF_OUT_ROOT"], TRIAL) if os.environ.get("UKF_OUT_ROOT") else D) + "/room_ukf" + ("_rtsnocap" if "--rts-no-yawcap" in sys.argv else "") + apin.outdir_suffix(APIN); os.makedirs(OUT, exist_ok=True)
 ts = get_typestore(Stores.ROS2_JAZZY)
 msgp = glob.glob(os.path.expanduser("~/thesis_ws/**/OpticalFlow.msg"), recursive=True)[0]
@@ -151,7 +154,7 @@ for t, kind, d in ev:
         om = gyro_avg.average(t, omega)
         # MODEL CORRECTION (ruling 2026-10-08, METHODOLOGY "UKF flow derotation: the bias-corrected rate is ADOPTED"):
         # derotate with the gyro average minus the UKF's own gyro-bias estimate (bg / DT_STEP), as ukf_replay.py.
-        om = om - x[U.BG_SLICE] / DT_STEP
+        om = om - (0.0 if ATTRIB_RAW_DEROT else x[U.BG_SLICE] / DT_STEP)   # ATTRIB_UKF_RAW_DEROT: diagnostic revert
         if len(d) == 4:                           # UKF_APIN flow: EKF3's derotation gyro (bodyRate, FLU x/y; already
             om = np.array([d[3][0], d[3][1], om[2]])   # bias-corrected by EKF3, so not corrected again)
         if valid and inlier > 0:
