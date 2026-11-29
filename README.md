@@ -89,7 +89,7 @@ Versions recorded on the thesis workstation on 29 Nov 2026.
 ## Running
 
 The scripts expect the workspace at `~/thesis_ws`, ArduPilot at `~/ardupilot` and `ardupilot_gazebo` at
-`~/ardupilot_gazebo`. Trial data goes to `~/thesis_data/` (not in this repository, because the bags are large).
+`~/ardupilot_gazebo`. Trial data goes to `~/thesis_data/` (not in this repository, because the bags are large; see [`DATA.md`](DATA.md)).
 
 ```bash
 # Build the ROS 2 packages
