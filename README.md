@@ -20,13 +20,14 @@ heading they stay on the true path (solid).*
 ## Key findings
 
 The authoritative statements are in [`docs/thesis/headline_claims_before_after.md`](docs/thesis/headline_claims_before_after.md),
-with values in [`docs/thesis/numbers.md`](docs/thesis/numbers.md). A few that hold after the final re-runs:
+with values in [`docs/thesis/numbers.md`](docs/thesis/numbers.md). A few results after the final re-runs:
 
 - **Camera heading:** a corridor vanishing-point heading from the forward camera is valid on 9/9 line-textured-wall flights.
-- **Heading fusion:** fusing that heading cuts textured-floor position error from about 4 m to 0.13–0.14 m (UKF) and
-  0.06 m (FGO).
-- **Standard sensors, textured floor:** EKF3 and the FGO cannot be ordered. The paired test gives a mean difference of
-  −0.02 m, 95 % CI [−0.99, +0.95].
+- **Heading fusion (line-textured walls, textured floor, offline replays):** fusing that heading cuts position error
+  from about 4 m to 0.13–0.14 m (UKF) and 0.06 m (FGO). On plain walls the benefit depends on the assumed initial-yaw
+  uncertainty.
+- **Standard sensors, textured floor:** the earlier claim that EKF3 beats the FGO was **withdrawn**. The replacement
+  verdict is "no ordering claimed": a paired-test mean difference of −0.02 m, 95 % CI [−0.99, +0.95].
 - **Blank floor:** without usable flow no estimator bounds position, and the heading does not fix this.
 - **Loop closure:** with an AprilTag map, loop closure keeps the FGO's live error bounded. All pre-registered loop-closure
   hypotheses pass 3/3.
@@ -102,8 +103,10 @@ Manual, terminal-by-terminal launch instructions are in `CLAUDE.md` ("Launch Seq
 
 ## Notes on history and provenance
 
-- **The tag `thesis-final`** marks the exact tree the thesis was written against, before this layout tidy. Every commit
-  SHA cited in the thesis and its manifests resolves in the history.
+- **The tag `thesis-final`** marks the last commit before the reorganisation, with the original root layout. Outputs
+  that had never been committed (the writing pack, the `eval/results_pre_*` snapshots and others) were added in the
+  next commit, `e4b9aad`. Of the 138 commit SHAs cited in `numbers.md`, `METHODOLOGY.md`, the decision log and the
+  writing pack, 137 are on `main`. The other, `b7a3aca`, is kept by the tag `cited-b7a3aca-attribution-study`.
 - **Frozen records keep their original paths.** On 2026-11-29 the root-level bridges, `.parm` files and harness
   scripts moved into `bridges/`, `params/` and `scripts/`. Code references were updated without changing any line
   numbers, so `file:line` citations still resolve. Frozen records were deliberately left as written: `batches/*.conf`,
