@@ -22,7 +22,7 @@ velocity as a second experimental axis (see Experimental Design Notes).
 | Bridge        | `ros_gz_bridge` (standard, no custom config file)             |
 | Vision        | OpenCV (Python) — Shi-Tomasi + Lucas-Kanade in `flow_tracker.py` |
 | FGO library   | GTSAM (planned, not yet integrated)                           |
-| Evaluation    | `evo` for ATE / RPE, venv at `~/venv-evo`, wrapped by `scripts/evaluate_trial.sh` |
+| Evaluation    | `evo` for ATE / RPE, venv at `~/venv-evo`, wrapped by `evaluate_trial.sh` |
 | Language      | Australian English in all comments, docs, and prose            |
 
 ## Key Paths
@@ -64,7 +64,7 @@ velocity as a second experimental axis (see Experimental Design Notes).
 | **Flow EKF bridge**         | `~/thesis_ws/bridges/flow_bridge.py`                                         |
 | **Flow EKF3 params**        | `~/thesis_ws/params/flow_ekf.parm`                                          |
 | **GNSS-denied params**      | `~/thesis_ws/params/gnss_denied.parm`                                       |
-| **No-yaw comparison params (used by `run_trial.sh` for all `dsn_*` and forward-camera datasets)** | `~/thesis_ws/params/gnss_denied_nomag.parm` (+ `sim_noise.parm`) — the three-way comparison config (METHODOLOGY "Comparison dataset — nomag") |
+| **No-yaw comparison params (used by `run_trial.sh` for all `dsn_*` and forward-camera datasets)** | `~/thesis_ws/gnss_denied_nomag.parm` (+ `sim_noise.parm`) — the three-way comparison config (METHODOLOGY "Comparison dataset — nomag") |
 | **EKF pose bridge**         | `~/thesis_ws/bridges/ekf_bridge.py`                                          |
 | **IMU bridge**               | `~/thesis_ws/bridges/imu_bridge.py`                                          |
 | **evo venv**                 | `~/venv-evo`                                                         |
@@ -72,7 +72,7 @@ velocity as a second experimental axis (see Experimental Design Notes).
 | **Estimators (UKF + FGO)**  | `~/thesis_ws/src/estimators/` (`ukf_core.py`, `measurement_models.py`, `fgo/`) |
 | **Trial recorder**          | `~/thesis_ws/scripts/record_trial.sh`                                        |
 | **Trial evaluator**         | `~/thesis_ws/scripts/evaluate_trial.sh`                                      |
-| **Resumable batch runner (use for datasets)** | `~/thesis_ws/scripts/run_resumable_batch.sh <conf> <batch>` — run in tmux; state in `~/thesis_data/batches/<batch>/` (`trials.log`, `STATUS`, `DONE`/`FAILED`); re-run the same command after a crash to resume (partial trial → `ABORTED.txt`, renamed aside) |
+| **Resumable batch runner (use for datasets)** | `~/thesis_ws/run_resumable_batch.sh <conf> <batch>` — run in tmux; state in `~/thesis_data/batches/<batch>/` (`trials.log`, `STATUS`, `DONE`/`FAILED`); re-run the same command after a crash to resume (partial trial → `ABORTED.txt`, renamed aside) |
 | ArduPilot dataflash logs    | `~/ardupilot/ArduCopter/logs/` (`.BIN` files, written by SITL)      |
 | Trial data output           | `~/thesis_data/trials/`                                              |
 
@@ -1922,3 +1922,9 @@ in `docs/`. `METHODOLOGY.md`, `FGO_DESIGN.md`, `PROGRESS.md` and this file stay 
 path and line. Code references were rewritten line-preservingly. **Frozen records are not rewritten:** `batches/*.conf`,
 `eval/results*/`, handovers, METHODOLOGY and the writing pack still name the old root paths (e.g. `~/thesis_ws/flow_ekf.parm`
 is now `~/thesis_ws/params/flow_ekf.parm`). The pre-reorganisation tree is tagged `thesis-final`. See `README.md`.
+
+**Branches (updated 2026-11-29; supersedes the Branches bullet under Conventions, which is kept verbatim because
+`glossary.md` quotes it by line).** `main` is the default branch and holds the full project history: `fwd-camera` was
+merged into it with all commits kept. `master` is retired (an ancestor of `main`, 905 commits behind). Do not branch
+from it. On 2026-11-29 the reorganisation's path edits to lines 25, 67 and 75 were reverted so the glossary's verbatim
+quotes match again.

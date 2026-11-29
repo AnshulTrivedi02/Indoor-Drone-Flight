@@ -1,6 +1,9 @@
 # Indoor Drone State Estimation under Degraded Sensing
 
-Master's thesis project comparing three state estimators for an indoor quadcopter flying without GNSS:
+> **Status:** thesis submitted 20 Nov 2026. The repository is frozen at the `thesis-final` tag. Work after submission,
+> such as the iterated smoother, is exploratory.
+
+Honours thesis project (UNSW) comparing three state estimators for an indoor quadcopter flying without GNSS:
 
 - **EKF3**, ArduPilot's extended Kalman filter, used as the fixed baseline
 - **UKF**, a 15-state unscented Kalman filter written for this project
@@ -65,15 +68,22 @@ Architecture overview: [`docs/thesis/figures_thesis/methods_architecture.png`](d
 
 ## Software stack
 
-| Component | Version / detail |
+Versions recorded on the thesis workstation on 29 Nov 2026.
+
+| Component | Version |
 |---|---|
-| OS | Ubuntu 24.04 |
-| Simulator | Gazebo Harmonic (`gz` CLI) |
-| Autopilot | ArduPilot SITL, ArduCopter, pinned at `7bac20cbcc` |
-| Middleware | ROS 2 Jazzy, `ros_gz_bridge` |
-| Vision | OpenCV (Python) |
-| FGO | GTSAM 4.2.1 (separate venv, numpy 1.26) |
-| Evaluation | `evo` (ATE / RPE) |
+| OS | Ubuntu 24.04.4 LTS (kernel 6.17.0-14) |
+| ROS 2 | Jazzy (ros-base 0.11.0, `ros_gz_bridge` 1.0.22, rosbag2 0.26.11) |
+| Simulator | Gazebo Harmonic, gz-sim 8.14.0 (gz-rendering 8.2.3, gz-sensors 8.2.2) |
+| Autopilot | ArduPilot SITL (ArduCopter) at `7bac20cbcc` (local tag `thesis-baseline`); onboard UKF/FGO ports on a local branch set based on `f30f6ffa2f` |
+| Gazebo plugin | `ardupilot_gazebo` at `81e6b10` |
+| Python | 3.12.3 (system and all venvs) |
+| FGO venv | GTSAM 4.2.1, numpy 1.26.4, rosbags 0.11.3 |
+| Evaluation venv | evo 1.36.5, numpy 2.5.1, rosbags 0.11.3 |
+| ArduPilot venv | MAVProxy 1.8.74, pymavlink 2.4.49 |
+| Tags venv | pupil_apriltags 1.0.4.post11, opencv-python-headless 5.0.0.93 |
+| Vision (system Python) | OpenCV 5.0.0, numpy 2.5.1, scipy 1.18.0 |
+| GPU | NVIDIA Quadro P620, driver 580.173.02 |
 
 ## Running
 
