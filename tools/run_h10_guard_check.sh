@@ -19,7 +19,7 @@ md5sum "$HOME/ardupilot/ArduCopter/eeprom.bin" > "$S/eeprom_md5_before.txt" 2>&1
 date -Is > "$S/t_start.txt"
 timeout 1800 "$HOME/venv-ardupilot/bin/python3" tools/h10_pilot.py --hold-s 200 --cap-s 1700 > "$S/h10_pilot.log" 2>&1 &
 PILOT_PID=$!
-FLY_TRIAL="$W/fly_trial.py" EXTRA_PARM_FILES="$W/h10_guard_check.parm" timeout 2400 ./run_trial.sh \
+FLY_TRIAL="$W/scripts/fly_trial.py" EXTRA_PARM_FILES="$W/params/h10_guard_check.parm" timeout 2400 ./scripts/run_trial.sh \
     --world corridor_textured --altitude 1.5 --velocity 0.4 --duration 5 --trial-name h10_guard_check \
     > "$S/run_trial.log" 2>&1
 RC=$?

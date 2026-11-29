@@ -187,9 +187,9 @@ def selftest():
     tpl = os.path.join(HERE, "rung1_template.parm")
     nomag, comp = os.path.join(HERE, "rung1_variant_nomag.parm"), os.path.join(HERE, "rung1_variant_compass.parm")
     fs, ukf = os.path.join(HERE, "rung1_failsafe_fc.parm"), os.path.join(HERE, "ukfonly_failsafe_fc.parm")
-    expect("consolidated_rerun.parm is refused (AHRS_EKF_TYPE 10)", [os.path.join(ws, "consolidated_rerun.parm")],
+    expect("consolidated_rerun.parm is refused (AHRS_EKF_TYPE 10)", [os.path.join(ws, "params", "consolidated_rerun.parm")],
            False, True, "AHRS_EKF_TYPE 10")
-    expect("gnss_denied.parm is refused (SIM_GPS1_ENABLE)", [os.path.join(ws, "gnss_denied.parm")], False, True, "SIM_")
+    expect("gnss_denied.parm is refused (SIM_GPS1_ENABLE)", [os.path.join(ws, "params", "gnss_denied.parm")], False, True, "SIM_")
     expect("template + nomag + failsafe passes in draft mode", [tpl, nomag, fs], False, False)
     expect("template + compass + failsafe passes in draft mode", [tpl, comp, fs], False, False)
     expect("template + nomag + failsafe is refused in --final (placeholders)", [tpl, nomag, fs], True, True, PLACEHOLDER)

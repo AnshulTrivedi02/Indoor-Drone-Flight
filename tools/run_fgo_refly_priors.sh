@@ -29,7 +29,7 @@ for t in "$@"; do
       cmd=(env FGO=1 sim/tools/closed_loop_run.sh corridor_textured_half_fwdc);;
     cl_fgo_b_tex_r1_half_rp|cl_fgo_b_tex_r2_half_rp|cl_fgo_b_tex_r3_half_rp)
       name="$t"
-      cmd=(env FGO=1 HEADING=1 HEADING_PARM="$PWD/closedloop_heading_half.parm" HEADING_SIGMA_DEG=0.148 HEADING_EVERY_N=4 sim/tools/closed_loop_run.sh corridor_textured_half_fwdc);;
+      cmd=(env FGO=1 HEADING=1 HEADING_PARM="$PWD/params/closedloop_heading_half.parm" HEADING_SIGMA_DEG=0.148 HEADING_EVERY_N=4 sim/tools/closed_loop_run.sh corridor_textured_half_fwdc);;
     H_s3rp_r1|H_s3rp_r2|H_s3rp_r3)
       name="$t"
       cmd=(env H=1 FGO=1 FGO_NODE_IMPL=cpp HPROFILE="$PWD/batches/expH/s1_far_profile.json" sim/tools/closed_loop_run.sh room_wall_tag_far);;

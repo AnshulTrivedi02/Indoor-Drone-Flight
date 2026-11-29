@@ -6,7 +6,7 @@
 # trial by re-running the SAME command.
 #
 # Usage:
-#   ./run_resumable_batch.sh <config_file> <batch_name>
+#   ./scripts/run_resumable_batch.sh <config_file> <batch_name>
 #
 # Config: one trial per line, `<world> <velocity> <altitude> <duration> <trial_name>`
 # (trial_name REQUIRED; # comments and blank lines ignored). Order is flight order.

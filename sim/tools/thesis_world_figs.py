@@ -158,7 +158,7 @@ def source_wall_tag_and_hold():
     # WALL_P: the navigation-frame origin tag_bridge_fwd.py uses to convert a profile's tag-frame (N, E) into world
     # coordinates - read independently from that file's own constant, not from the wall tag's rendered SDF pose,
     # since those are two different things that merely should agree (checked in main(), not assumed here)
-    wall_p_txt = open(os.path.join(REPO, "tag_bridge_fwd.py")).read()
+    wall_p_txt = open(os.path.join(REPO, "bridges", "tag_bridge_fwd.py")).read()
     wp = [float(x) for x in re.search(r"WALL_P = np\.array\(\[([^\]]*)\]\)", wall_p_txt).group(1).split(",")]
     prof = __import__("json").load(open(os.path.join(REPO, "batches", "expH", "s1_profile.json")))
     near = prof[0]["near"]  # [N, E] in tag frame W (N into the wall, E right, origin at WALL_P)
@@ -400,7 +400,7 @@ def main():
     check("room tag size (drawn)", Sr["tag_size"], 0.5)
     # lap direction: fly_trial.py laps()'s own dirs list (N, E, S, W), read independently from its source rather
     # than assumed from an earlier docstring
-    laps_dirs_txt = re.search(r"dirs = \[([^\]]*)\]", open(os.path.join(REPO, "fly_trial.py")).read()).group(1)
+    laps_dirs_txt = re.search(r"dirs = \[([^\]]*)\]", open(os.path.join(REPO, "scripts", "fly_trial.py")).read()).group(1)
     laps_dirs = eval("[" + laps_dirs_txt + "]")
     assert laps_dirs == [(1.0, 0.0), (0.0, 1.0), (-1.0, 0.0), (0.0, -1.0)], \
         "fly_trial.py's laps() direction order (N, E, S, W) changed: %r" % laps_dirs

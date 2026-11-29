@@ -244,11 +244,11 @@ def main():
     ap.add_argument("--old-ref", default="HEAD")
     ap.add_argument("--json")
     a = ap.parse_args()
-    old_src = subprocess.run(["git", "-C", REPO, "show", f"{a.old_ref}:fly_trial.py"], capture_output=True, text=True,
-                             check=True).stdout
+    old_src = next(r.stdout for p in ("scripts/fly_trial.py", "fly_trial.py") for r in [subprocess.run(  # scripts/ since the 2026-11-29 move
+        ["git", "-C", REPO, "show", f"{a.old_ref}:{p}"], capture_output=True, text=True)] if r.returncode == 0)
     tmp = tempfile.NamedTemporaryFile("w", suffix="_fly_trial_old.py", delete=False)
     tmp.write(old_src); tmp.close()
-    new_path = os.path.join(REPO, "fly_trial.py")
+    new_path = os.path.join(REPO, "scripts", "fly_trial.py")
     results, ok_all = {}, True
     for name, sc in SCENARIOS.items():
         rc_o, log_o, out_o = run(tmp.name, "ft_old_" + name, sc)

@@ -27,7 +27,7 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # the repo root (fly_trial.py)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts"))  # scripts/ (fly_trial.py)
 os.environ.setdefault("MAVLINK20", "1")
 import fly_trial as ft  # noqa: E402
 from pymavlink import mavutil  # noqa: E402

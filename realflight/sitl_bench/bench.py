@@ -757,7 +757,7 @@ class Bench:
         def b8a(fs):
             t = st.send_sig("flow_bridge_real", 9)
             time.sleep(20)
-            st.spawn("flow_bridge_real", [VENV_PY, f"{REPO}/flow_bridge.py", "--ros-args", "-p",
+            st.spawn("flow_bridge_real", [VENV_PY, f"{REPO}/bridges/flow_bridge.py", "--ros-args", "-p",
                                           "use_sim_time:=true"], env=st.renv)
             return {"t_flow_bridge_kill_w": t, "t_flow_bridge_restart_w": time.time()}
         self.hover("B8a", b8a, profile=[{"takeoff": 1.5}, {"hold": 10}, {"hold": 35}, {"land": True}])
@@ -859,7 +859,7 @@ class Bench:
             st.start_deps(("flow_tracker",))
             # (3) aiding loss in ALT_HOLD
             r["t_flow_bridge_kill_w"] = st.send_sig("flow_bridge_real", 9); time.sleep(15)
-            st.spawn("flow_bridge_real", [VENV_PY, f"{REPO}/flow_bridge.py", "--ros-args", "-p",
+            st.spawn("flow_bridge_real", [VENV_PY, f"{REPO}/bridges/flow_bridge.py", "--ros-args", "-p",
                                           "use_sim_time:=true"], env=st.renv)
             r["t_flow_bridge_restart_w"] = time.time(); time.sleep(5)
             r["t_land_switch_w"] = rc.set(ch5=SW["land"])
@@ -1101,7 +1101,7 @@ class Bench:
             if op.wait("descent below 0.75 m", lambda: (self.gt_z() or 9) < 0.75, 60, self.alive):
                 info["t_flow_bridge_kill_w"] = st.send_sig("flow_bridge_real", 9)
                 op.wait("touchdown", lambda: (self.gt_z() or 9) < 0.23 or op.armed is False, 60, self.alive)
-                st.spawn("flow_bridge_real", [VENV_PY, f"{REPO}/flow_bridge.py", "--ros-args", "-p",
+                st.spawn("flow_bridge_real", [VENV_PY, f"{REPO}/bridges/flow_bridge.py", "--ros-args", "-p",
                                               "use_sim_time:=true"], env=st.renv)
                 info["t_flow_bridge_restart_w"] = time.time()
         t_dis = self.wait_disarmed(150)

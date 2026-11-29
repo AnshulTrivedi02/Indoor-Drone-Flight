@@ -205,7 +205,7 @@ def env_param(script, key):
 
 
 def wall_p():
-    m = re.search(r"WALL_P = np.array\(\[([^\]]*)\]\)", open(os.path.join(REPO, "tag_bridge_fwd.py")).read())
+    m = re.search(r"WALL_P = np.array\(\[([^\]]*)\]\)", open(os.path.join(REPO, "bridges", "tag_bridge_fwd.py")).read())
     return [float(x) for x in m.group(1).split(",")]
 
 

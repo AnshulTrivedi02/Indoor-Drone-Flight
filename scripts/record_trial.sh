@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Record a single trial to a ROS2 bag.
 #
-# Usage: ./record_trial.sh <trial_name> [OPTIONS]
+# Usage: ./scripts/record_trial.sh <trial_name> [OPTIONS]
 #
 # Options:
 #   --world NAME      Gazebo world name (default: iris_textured)
@@ -14,7 +14,7 @@
 #                            /downward_camera/camera_info (default: off —
 #                            raw images are ~0.9 MB/frame)
 #
-# Assumes the full sim stack is running (./start_sim.sh) and that
+# Assumes the full sim stack is running (./scripts/start_sim.sh) and that
 # ground_truth_pub.py is publishing /ground_truth/pose.
 # Stop recording with Ctrl+C.
 #

@@ -11,8 +11,8 @@ for rep in 1 2 3; do
     name="T_${c}_r${rep}"; conf="batches/expT/${name}.conf"
     echo "room_tags  0.5  2.0  60  ${name}" > "$conf"
     LOOPBACK_ONLY=1 GZ_IP=127.0.0.1 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST TAG_BRIDGE=1 TAG_IDS="${IDS[$c]}" TAG_SIGMA_POS=0.05 \
-      LAPS=5,6,0.5 EXTRA_PARM_FILES="$HOME/thesis_ws/tags_extnav.parm" EXPECT_OVERRIDE="$EO" \
-      ./run_resumable_batch.sh "$conf" "expT_${name}" || { echo "expT: batch ${name} FAILED - stopping"; exit 1; }
+      LAPS=5,6,0.5 EXTRA_PARM_FILES="$HOME/thesis_ws/params/tags_extnav.parm" EXPECT_OVERRIDE="$EO" \
+      ./scripts/run_resumable_batch.sh "$conf" "expT_${name}" || { echo "expT: batch ${name} FAILED - stopping"; exit 1; }
   done
 done
 echo "expT: all 12 flights complete"

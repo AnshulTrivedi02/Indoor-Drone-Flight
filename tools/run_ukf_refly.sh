@@ -13,7 +13,7 @@ for t in "$@"; do
   case "$t" in
     s2r[123]) name="H_s2v2_r${t:3}"; cmd=(env H=1 UKF=1 HPROFILE="$B/s1_far_profile.json" sim/tools/closed_loop_run.sh room_wall_tag_far);;
     a) name=cl_ukf_a_tex_half_v2; exp_contact=1; cmd=(env UKF=1 sim/tools/closed_loop_run.sh corridor_textured_half_fwdc);;
-    b[123]) name="cl_ukf_b_tex_r${t:1}_half_v2"; cmd=(env UKF=1 HEADING=1 HEADING_PARM="$PWD/closedloop_heading_half.parm" HEADING_SIGMA_DEG=0.148 HEADING_EVERY_N=4 sim/tools/closed_loop_run.sh corridor_textured_half_fwdc);;
+    b[123]) name="cl_ukf_b_tex_r${t:1}_half_v2"; cmd=(env UKF=1 HEADING=1 HEADING_PARM="$PWD/params/closedloop_heading_half.parm" HEADING_SIGMA_DEG=0.148 HEADING_EVERY_N=4 sim/tools/closed_loop_run.sh corridor_textured_half_fwdc);;
     sa) name=H_safety_ukf_a_v2; cmd=(env H=1 UKF=1 HPROFILE="$B/safety2_ukf_a_profile.json" sim/tools/closed_loop_run.sh room_wall_tag_far);;
     sb) name=H_safety_ukf_b_v2; cmd=(env H=1 UKF=1 WATCH_DEP_LOSS=land HPROFILE="$B/safety2_ukf_b_profile.json" sim/tools/closed_loop_run.sh room_wall_tag_far);;
     # 2d (ruling 2026-10-11): the same safety re-tests again on the installed port (abb0357d), new names; settings as sa/sb

@@ -28,7 +28,7 @@ from sensor_msgs.msg import Image
 from geometry_msgs.msg import Vector3Stamped
 from pymavlink import mavutil
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root (this file is in bridges/)
 sys.path.insert(0, os.path.join(HERE, "src", "forward_camera"))
 from heading_bridge_core import HeadingCore, POS_PLACEHOLDER
 

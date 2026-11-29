@@ -6,7 +6,7 @@ from pymavlink import mavutil
 def load(p, n):
     s = importlib.util.spec_from_file_location(n, p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 S = sys.argv[1]
-old = load(f"{S}/fly_trial_old.py", "old"); new = load("/home/makerspace/thesis_ws/fly_trial.py", "new")
+old = load(f"{S}/fly_trial_old.py", "old"); new = load("/home/makerspace/thesis_ws/scripts/fly_trial.py", "new")
 def run(mod, tl):
     m = mavutil.mavlink_connection(tl); out = []
     rm = m.recv_match; m.recv_match = lambda **k: rm(**{**k, "blocking": False})

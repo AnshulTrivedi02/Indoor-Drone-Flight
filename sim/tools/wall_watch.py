@@ -98,7 +98,7 @@ class W(Node):
         with open(os.path.join(a.out, "BREACH.txt"), "w") as f:
             f.write(f"{why}\nt={m.header.stamp.sec + m.header.stamp.nanosec * 1e-9:.3f} x={p.x:.3f} y={p.y:.3f} z={p.z:.3f}\n")
         self.note(f"BREACH: {why}; stopping the flight")
-        for pid in pids("thesis_ws/fly_trial.py"):
+        for pid in pids("thesis_ws/scripts/fly_trial.py"):
             os.kill(pid, signal.SIGTERM); self.note(f"SIGTERM fly_trial.py pid {pid}")
         if alive(a.rt_pid):
             os.kill(a.rt_pid, signal.SIGTERM); self.note(f"SIGTERM run_trial.sh pid {a.rt_pid}")

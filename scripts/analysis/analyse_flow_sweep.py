@@ -8,7 +8,7 @@ against kinematic theory (flow = v/h * f), and produces a validation figure.
 Usage:
     source /opt/ros/jazzy/setup.bash
     source ~/thesis_ws/install/setup.bash
-    python3 ~/thesis_ws/analyse_flow_sweep.py
+    python3 ~/thesis_ws/scripts/analysis/analyse_flow_sweep.py
 
 Both the ROS2 installation and the workspace must be sourced so that
 rclpy and optical_flow_interfaces are importable.

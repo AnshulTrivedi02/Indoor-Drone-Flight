@@ -11,7 +11,7 @@ for t in "$@"; do
   [ -e "$HOME/thesis_data/trials/$name" ] && { echo "$name exists; stopping"; exit 1; }
   flight_lock_acquire "$name" 7200 || { echo "no flight lock; stopping"; exit 1; }
   HPROFILE="$P" EXTRA_RECORD_TOPICS="/downward_camera/image /downward_camera/camera_info" \
-    ./run_trial.sh --world "$w" --velocity 0.5 --altitude 2.0 --duration 180 --trial-name "$name"
+    ./scripts/run_trial.sh --world "$w" --velocity 0.5 --altitude 2.0 --duration 180 --trial-name "$name"
   rc=$?
   flight_lock_release
   grep -q "HPROFILE: 11 segments" "$HOME/thesis_data/trials/$name/logs/fly_trial.log" 2>/dev/null \

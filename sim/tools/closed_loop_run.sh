@@ -14,23 +14,23 @@ WORLD="$1"; NAME="$2"; OUT="$HOME/thesis_data/closed_loop/$NAME"
 # D19: every half-speed world runs with gz-transport / ROS 2 discovery on loopback (run_trial.sh LOOPBACK_ONLY)
 if [[ "$WORLD" == *_half_* ]]; then export LOOPBACK_ONLY=1 GZ_IP=127.0.0.1 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST; fi
 mkdir -p "$OUT"
-export EXTRA_PARM_FILES="$HOME/thesis_ws/closedloop.parm" EXPECT_OVERRIDE="AHRS_EKF_TYPE=3"
+export EXTRA_PARM_FILES="$HOME/thesis_ws/params/closedloop.parm" EXPECT_OVERRIDE="AHRS_EKF_TYPE=3"
 WATCH=()
 # UKF=1 (ruling D9, 2026-09-30): the thesis UKF as the ACTIVE estimator (AHRS_EKF_TYPE 12) on the port tree,
 # replacing closedloop.parm's AHRS_EKF_TYPE 3. UKF=shadow (ruling D17 V2): EKF3 flies (closedloop.parm) and
 # the UKF runs in shadow. With HEADING=1 the UKF also fuses the ExtNav yaw (closedloop_ukf_heading.parm).
 if [ -n "${UKF:-}" ]; then
     if [ "$UKF" = shadow ]; then
-        EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$HOME/thesis_ws/ukf_shadow.parm"
+        EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$HOME/thesis_ws/params/ukf_shadow.parm"
         EXPECT_OVERRIDE="$EXPECT_OVERRIDE,AHRS_UKF_ENABLE=1"
     else
-        EXTRA_PARM_FILES="$HOME/thesis_ws/closedloop_ukf.parm"
+        EXTRA_PARM_FILES="$HOME/thesis_ws/params/closedloop_ukf.parm"
         # AHRS_UKF_TFAIL (test hook) set in flight by a safety test is SAVED to eeprom; enforce 0 at every start
         # (H_safety_ukf_a attempt 2 fired TFAIL at arming from the previous run's stored value, 2026-10-08)
         EXPECT_OVERRIDE="AHRS_EKF_TYPE=12,AHRS_UKF_ENABLE=1,AHRS_UKF_TFAIL=0"
     fi
     if [ -n "${HEADING:-}" ]; then
-        EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$HOME/thesis_ws/closedloop_ukf_heading.parm"
+        EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$HOME/thesis_ws/params/closedloop_ukf_heading.parm"
         EXPECT_OVERRIDE="$EXPECT_OVERRIDE,AHRS_UKF_EXTYAW=1"
     fi
     export ARDUPILOT_TREE="${ARDUPILOT_TREE:-$HOME/ardupilot_ukf}"
@@ -40,10 +40,10 @@ fi
 if [ -n "${FGO:-}" ]; then
     [ -n "${UKF:-}" ] && { echo "FGO and UKF together are not supported" >&2; exit 2; }
     if [ "$FGO" = shadow ]; then
-        EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$HOME/thesis_ws/fgo_shadow.parm"
+        EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$HOME/thesis_ws/params/fgo_shadow.parm"
         EXPECT_OVERRIDE="$EXPECT_OVERRIDE,AHRS_FGO_ENABLE=1,SERIAL3_PROTOCOL=2"
     else
-        EXTRA_PARM_FILES="$HOME/thesis_ws/closedloop_fgo.parm"
+        EXTRA_PARM_FILES="$HOME/thesis_ws/params/closedloop_fgo.parm"
         EXPECT_OVERRIDE="AHRS_EKF_TYPE=13,AHRS_FGO_ENABLE=1,SERIAL3_PROTOCOL=2"
     fi
     export FGO_NODE=1 ARDUPILOT_TREE="${ARDUPILOT_TREE:-$HOME/ardupilot_ukf}"
@@ -51,7 +51,7 @@ if [ -n "${FGO:-}" ]; then
     if [ "${FGO_NODE_IMPL:-python}" = cpp ]; then export FGO_CPP_DELAY="${FGO_CPP_DELAY:-0.10}" FGO_CPP_IMU_STAMP="${FGO_CPP_IMU_STAMP:-time_ref}"; fi
 fi
 if [ -n "${HEADING:-}" ]; then
-    P="${HEADING_PARM:-$HOME/thesis_ws/closedloop_heading.parm}"   # HEADING_PARM: D19 half-speed delay measurement/value
+    P="${HEADING_PARM:-$HOME/thesis_ws/params/closedloop_heading.parm}"   # HEADING_PARM: D19 half-speed delay measurement/value
     EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$P"
     # enforce every value in the heading parm file (eeprom self-heal, fly_trial.ensure_params)
     EXPECT_OVERRIDE="$EXPECT_OVERRIDE,$(grep -Ev '^\s*(#|$)' "$P" | awk '{printf "%s%s=%s", (NR>1?",":""), $1, $2}')"
@@ -65,7 +65,7 @@ fi
 # rangefinder height, one source set), the forward tag bridge sends the fixes (TAG_BRIDGE_FWD, frozen S0a convention and
 # r_valid), fly_trial flies HPROFILE (JSON) at 1.5 m, and the watcher enforces the room box (G5) and the bridge's liveness.
 if [ -n "${H:-}" ]; then
-    P="$HOME/thesis_ws/h_extnav.parm"
+    P="$HOME/thesis_ws/params/h_extnav.parm"
     EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$P"
     EXPECT_OVERRIDE="$EXPECT_OVERRIDE,$(grep -Ev '^\s*(#|$)' "$P" | awk '{printf "%s%s=%s", (NR>1?",":""), $1, $2}')"
     export LOOPBACK_ONLY=1 GZ_IP=127.0.0.1 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
@@ -75,7 +75,7 @@ if [ -n "${H:-}" ]; then
     export WATCH_HEARTBEAT="$OUT/watch_heartbeat"     # fail-closed: fly_trial will not arm without the watcher
     # S2 (UKF flies on the tag; docs/h_backends_tag_input.md): the port's ExtNav position input, enforced
     if [ -n "${UKF:-}" ] && [ "${UKF}" != shadow ]; then
-        EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$HOME/thesis_ws/h_ukf_tag.parm"
+        EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$HOME/thesis_ws/params/h_ukf_tag.parm"
         EXPECT_OVERRIDE="$EXPECT_OVERRIDE,AHRS_UKF_EXTPOS=1,AHRS_UKF_EXTYAW=1"
     fi
     # S3 (FGO flies on the tag): the node takes /tags/sent (tags, sigma = the S0a sigma_pos); heading stays off
@@ -95,7 +95,7 @@ if [ -n "${H:-}" ]; then
 fi
 # GROUND_TEST (ground test only): disable ArduCopter's landed auto-disarm so the armed hold lasts
 if [ -n "${GROUND_TEST:-}" ]; then
-    EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$HOME/thesis_ws/groundtest.parm"
+    EXTRA_PARM_FILES="$EXTRA_PARM_FILES,$HOME/thesis_ws/params/groundtest.parm"
     EXPECT_OVERRIDE="$EXPECT_OVERRIDE,DISARM_DELAY=0"
 fi
 # option (i) safety tests (H ruling 2026-10-08): WATCH_EXTRA = extra process patterns to watch (space-separated),
@@ -104,7 +104,7 @@ for w in ${WATCH_EXTRA:-}; do WATCH+=(--watch-process "$w"); done
 [ -n "${WATCH_DEP_LOSS:-}" ] && WATCH+=(--dep-loss "$WATCH_DEP_LOSS")
 echo "EXTRA_PARM_FILES=$EXTRA_PARM_FILES" > "$OUT/launch.txt"; echo "EXPECT_OVERRIDE=$EXPECT_OVERRIDE" >> "$OUT/launch.txt"
 echo "ARDUPILOT_TREE=${ARDUPILOT_TREE:-}" >> "$OUT/launch.txt"; echo "H_PREARM=${H_PREARM:-}" >> "$OUT/launch.txt"; echo "WATCH=${WATCH[*]:-}" >> "$OUT/launch.txt"
-setsid "$HOME/thesis_ws/run_trial.sh" --world "$WORLD" --velocity 0.5 --altitude "${ALT:-2.0}" --duration 300 --trial-name "$NAME" &
+setsid "$HOME/thesis_ws/scripts/run_trial.sh" --world "$WORLD" --velocity 0.5 --altitude "${ALT:-2.0}" --duration 300 --trial-name "$NAME" &
 RT=$!
 set +u; source /opt/ros/jazzy/setup.bash; set -u
 # The watcher gets run_trial's PID (not its group) and stops the flight itself on a breach; it

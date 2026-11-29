@@ -18,7 +18,7 @@
 #      condition rather than assuming a fixed duration is enough.
 #
 # Usage:
-#   ./run_trial.sh --world iris_textured --velocity 0.4 --altitude 2.0 \
+#   ./scripts/run_trial.sh --world iris_textured --velocity 0.4 --altitude 2.0 \
 #       --duration 30 [--trial-name my_trial]
 #
 # duration is cruise duration in SIM SECONDS (not wall-clock).
@@ -296,7 +296,7 @@ cd "$AP_TREE/ArduCopter"
 start_bg "$LOG_DIR/arducopter.log" \
     "$AP_TREE/build/sitl/bin/arducopter" \
     --model JSON --speedup 1 --slave 0 \
-    --defaults ../Tools/autotest/default_params/copter.parm,../Tools/autotest/default_params/gazebo-iris.parm,"$HOME/thesis_ws/lidar_rangefinder.parm","$HOME/thesis_ws/flow_ekf.parm","$HOME/thesis_ws/gnss_denied.parm","$HOME/thesis_ws/gnss_denied_nomag.parm","$HOME/thesis_ws/sim_noise.parm","$HOME/thesis_ws/consolidated_rerun.parm","$HOME/thesis_ws/roll_rate_gains.parm"${EXTRA_PARM_FILES:+,$EXTRA_PARM_FILES} \
+    --defaults ../Tools/autotest/default_params/copter.parm,../Tools/autotest/default_params/gazebo-iris.parm,"$HOME/thesis_ws/params/lidar_rangefinder.parm","$HOME/thesis_ws/params/flow_ekf.parm","$HOME/thesis_ws/params/gnss_denied.parm","$HOME/thesis_ws/params/gnss_denied_nomag.parm","$HOME/thesis_ws/params/sim_noise.parm","$HOME/thesis_ws/params/consolidated_rerun.parm","$HOME/thesis_ws/params/roll_rate_gains.parm"${EXTRA_PARM_FILES:+,$EXTRA_PARM_FILES} \
     --serial2=udpclient:127.0.0.1:14556 "${SERIAL1_ARG[@]}" "${SERIAL3_ARG[@]}" \
     --sim-address=127.0.0.1 -I0
 
@@ -353,15 +353,15 @@ start_bg "$LOG_DIR/ros_gz_bridge.log" \
     "${FWD_BRIDGE_ARGS[@]}"
 
 start_bg "$LOG_DIR/ground_truth_pub.log" \
-    python3 "$HOME/thesis_ws/ground_truth_pub.py" "$WORLD"
+    python3 "$HOME/thesis_ws/bridges/ground_truth_pub.py" "$WORLD"
 
 wait_for "/ground_truth/pose publishing" "ros2 topic list 2>/dev/null | grep -q /ground_truth/pose" 60
 wait_for "/downward_lidar/range on ROS2" "ros2 topic list 2>/dev/null | grep -q /downward_lidar/range" 60
 
 start_bg "$LOG_DIR/attitude_bridge.log" \
-    python3 "$HOME/thesis_ws/attitude_bridge.py" --ros-args -p use_sim_time:=true
+    python3 "$HOME/thesis_ws/bridges/attitude_bridge.py" --ros-args -p use_sim_time:=true
 start_bg "$LOG_DIR/lidar_bridge.log" \
-    python3 "$HOME/thesis_ws/lidar_bridge.py" --ros-args -p use_sim_time:=true
+    python3 "$HOME/thesis_ws/bridges/lidar_bridge.py" --ros-args -p use_sim_time:=true
 
 wait_for "/attitude/angular_rates publishing" "ros2 topic list 2>/dev/null | grep -q /attitude/angular_rates" 60
 
@@ -371,21 +371,21 @@ start_bg "$LOG_DIR/flow_tracker.log" \
 wait_for "/optical_flow/measurement publishing" "ros2 topic list 2>/dev/null | grep -q /optical_flow/measurement" 60
 
 start_bg "$LOG_DIR/flow_bridge.log" \
-    python3 "$HOME/thesis_ws/flow_bridge.py" --ros-args -p use_sim_time:=true
+    python3 "$HOME/thesis_ws/bridges/flow_bridge.py" --ros-args -p use_sim_time:=true
 start_bg "$LOG_DIR/ekf_bridge.log" \
-    python3 "$HOME/thesis_ws/ekf_bridge.py" --ros-args -p use_sim_time:=true
+    python3 "$HOME/thesis_ws/bridges/ekf_bridge.py" --ros-args -p use_sim_time:=true
 
 wait_for "/ekf/pose publishing" "ros2 topic list 2>/dev/null | grep -q /ekf/pose" 60
 
 start_bg "$LOG_DIR/imu_bridge.log" \
-    python3 "$HOME/thesis_ws/imu_bridge.py" --ros-args -p use_sim_time:=true
+    python3 "$HOME/thesis_ws/bridges/imu_bridge.py" --ros-args -p use_sim_time:=true
 
 wait_for "/imu/data_raw publishing" "ros2 topic list 2>/dev/null | grep -q /imu/data_raw" 60
 
 if [ -n "${TAG_BRIDGE:-}" ]; then
     start_bg "$LOG_DIR/tag_bridge.log" \
         env PYTHONPATH="$HOME/.cache/thesis_yamlshim:${PYTHONPATH:-}" OPENBLAS_NUM_THREADS=1 MAVLINK20=1 \
-        "$HOME/venv-tags/bin/python" "$HOME/thesis_ws/tag_bridge.py" \
+        "$HOME/venv-tags/bin/python" "$HOME/thesis_ws/bridges/tag_bridge.py" \
         --ros-args -p use_sim_time:=true -p tag_ids:="$TAG_IDS" -p sigma_pos_m:="$TAG_SIGMA_POS" \
         -p log_path:="$LOG_DIR/tag_bridge.csv"
     wait_for "tag_bridge linked to SITL (heartbeat)" "grep -q 'heartbeat from system' '$LOG_DIR/tag_bridge.log'" 60
@@ -394,7 +394,7 @@ fi
 if [ -n "${TAG_BRIDGE_FWD:-}" ]; then
     start_bg "$LOG_DIR/tag_bridge_fwd.log" \
         env PYTHONPATH="$HOME/.cache/thesis_yamlshim:${PYTHONPATH:-}" OPENBLAS_NUM_THREADS=1 MAVLINK20=1 \
-        "$HOME/venv-tags/bin/python" "$HOME/thesis_ws/tag_bridge_fwd.py" \
+        "$HOME/venv-tags/bin/python" "$HOME/thesis_ws/bridges/tag_bridge_fwd.py" \
         --ros-args -p use_sim_time:=true -p send:="$([ -n "${TAG_FWD_SEND:-}" ] && echo true || echo false)" \
         -p r_valid_px:="${TAG_FWD_RVALID:-0.0}" ${TAG_FWD_CONV:+-p convention:="$TAG_FWD_CONV"} -p sigma_pos_m:="${TAG_SIGMA_POS:-0.05}" \
         -p log_path:="$LOG_DIR/tag_bridge_fwd.csv" -p status_path:="$LOG_DIR/tag_bridge_fwd.status"
@@ -410,7 +410,7 @@ if [ -n "${HEADING_BRIDGE:-}" ]; then
     SHIM="$HOME/.cache/thesis_pyshim"; mkdir -p "$SHIM"
     ln -sfn "$(ls -d "$HOME"/venv-ardupilot/lib/python3*/site-packages)/pymavlink" "$SHIM/pymavlink"
     start_bg "$LOG_DIR/heading_bridge.log" \
-        env PYTHONPATH="$SHIM:${PYTHONPATH:-}" OPENBLAS_NUM_THREADS=1 /usr/bin/python3 "$HOME/thesis_ws/heading_bridge.py" \
+        env PYTHONPATH="$SHIM:${PYTHONPATH:-}" OPENBLAS_NUM_THREADS=1 /usr/bin/python3 "$HOME/thesis_ws/bridges/heading_bridge.py" \
         --ros-args -p use_sim_time:=true -p sigma_psi_deg:="$HEADING_SIGMA_DEG" -p every_n:="$HEADING_EVERY_N" \
         -p impl:="${HEADING_IMPL:-python}" -p log_path:="$LOG_DIR/heading_bridge.csv"
     wait_for "heading_bridge linked to SITL (heartbeat)" "grep -q 'heartbeat from system' '$LOG_DIR/heading_bridge.log'" 60
@@ -499,7 +499,7 @@ source ~/venv-ardupilot/bin/activate
 set -u
 set +e
 # FLY_TRIAL (2026-10-12, H10 check): another fly_trial.py to run (e.g. a worktree's); unset = the default, unchanged.
-python3 "${FLY_TRIAL:-$HOME/thesis_ws/fly_trial.py}" \
+python3 "${FLY_TRIAL:-$HOME/thesis_ws/scripts/fly_trial.py}" \
     --port 14550 --altitude "$ALTITUDE" --velocity "$VELOCITY" --duration "$DURATION" \
     2>&1 | tee "$LOG_DIR/fly_trial.log"
 FLIGHT_STATUS=${PIPESTATUS[0]}
@@ -626,4 +626,4 @@ echo "ArduPilot log: $OUTPUT_DIR/ardupilot.bin"
 echo "Metadata: $OUTPUT_DIR/metadata.yaml"
 echo "Per-process logs: $LOG_DIR/"
 echo ""
-echo "Evaluate with: ./evaluate_trial.sh $TRIAL_NAME"
+echo "Evaluate with: ./scripts/evaluate_trial.sh $TRIAL_NAME"

@@ -11,8 +11,8 @@ for v in "$@"; do
   flight_lock_acquire "$name" || { echo "stage5: cannot take the flight lock; stopping"; exit 1; }
   env FGO_NODE=1 FGO_NODE_IMPL=cpp FGO_CPP_DELAY=$D FGO_CPP_IMU_STAMP=$S FGO_CPP_ARM_SOURCE=heartbeat \
     LOOPBACK_ONLY=1 GZ_IP=127.0.0.1 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST ARDUPILOT_TREE=$HOME/ardupilot_ukf \
-    EXTRA_PARM_FILES=$HOME/thesis_ws/fgo_shadow.parm EXPECT_OVERRIDE=AHRS_FGO_ENABLE=1,SERIAL3_PROTOCOL=2 \
-    ./run_trial.sh --world corridor_textured_half_fwdc --velocity 0.5 --altitude 2.0 --duration 300 --trial-name "$name"
+    EXTRA_PARM_FILES=$HOME/thesis_ws/params/fgo_shadow.parm EXPECT_OVERRIDE=AHRS_FGO_ENABLE=1,SERIAL3_PROTOCOL=2 \
+    ./scripts/run_trial.sh --world corridor_textured_half_fwdc --velocity 0.5 --altitude 2.0 --duration 300 --trial-name "$name"
   rc=$?
   flight_lock_release
   echo "stage5: $name run_trial exit $rc"

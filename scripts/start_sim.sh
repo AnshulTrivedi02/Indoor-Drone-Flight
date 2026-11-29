@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Launch the full simulation stack in five gnome-terminal tabs.
 #
-# Usage: ./start_sim.sh [WORLD.sdf]
+# Usage: ./scripts/start_sim.sh [WORLD.sdf]
 #
 # WORLD is a filename in ~/ardupilot_gazebo/worlds/ (default: iris_runway.sdf).
 # Available worlds:
@@ -67,10 +67,10 @@ cd ~/ardupilot/ArduCopter
   --out 127.0.0.1:14553 \
   --out 127.0.0.1:14554 \
   --out 127.0.0.1:14555 \
-  --add-param-file \$HOME/thesis_ws/lidar_rangefinder.parm \
-  --add-param-file \$HOME/thesis_ws/flow_ekf.parm \
-  --add-param-file \$HOME/thesis_ws/gnss_denied.parm \
-  --add-param-file \$HOME/thesis_ws/sim_noise.parm \
+  --add-param-file \$HOME/thesis_ws/params/lidar_rangefinder.parm \
+  --add-param-file \$HOME/thesis_ws/params/flow_ekf.parm \
+  --add-param-file \$HOME/thesis_ws/params/gnss_denied.parm \
+  --add-param-file \$HOME/thesis_ws/params/sim_noise.parm \
   --no-rebuild
 while ! [ -f /tmp/thesis_sim_stop ]; do sleep 0.3; done
 EOF
@@ -95,7 +95,7 @@ echo "Waiting 15 s for SITL + ROS2 clock bridge..."
 sleep 15
 source /opt/ros/jazzy/setup.bash
 source ~/venv-ardupilot/bin/activate
-python3 ~/thesis_ws/attitude_bridge.py --ros-args -p use_sim_time:=true
+python3 ~/thesis_ws/bridges/attitude_bridge.py --ros-args -p use_sim_time:=true
 while ! [ -f /tmp/thesis_sim_stop ]; do sleep 0.3; done
 EOF
 
@@ -105,7 +105,7 @@ echo "Waiting 15 s for SITL + ROS2 clock bridge..."
 sleep 15
 source /opt/ros/jazzy/setup.bash
 source ~/venv-ardupilot/bin/activate
-python3 ~/thesis_ws/lidar_bridge.py --ros-args -p use_sim_time:=true
+python3 ~/thesis_ws/bridges/lidar_bridge.py --ros-args -p use_sim_time:=true
 while ! [ -f /tmp/thesis_sim_stop ]; do sleep 0.3; done
 EOF
 
@@ -125,7 +125,7 @@ echo "Waiting 18 s for optical_flow_node to be publishing..."
 sleep 18
 source /opt/ros/jazzy/setup.bash
 source ~/venv-ardupilot/bin/activate
-python3 ~/thesis_ws/flow_bridge.py --ros-args -p use_sim_time:=true
+python3 ~/thesis_ws/bridges/flow_bridge.py --ros-args -p use_sim_time:=true
 while ! [ -f /tmp/thesis_sim_stop ]; do sleep 0.3; done
 EOF
 
@@ -135,7 +135,7 @@ echo "Waiting 15 s for SITL + ROS2 clock bridge..."
 sleep 15
 source /opt/ros/jazzy/setup.bash
 source ~/venv-ardupilot/bin/activate
-python3 ~/thesis_ws/ekf_bridge.py --ros-args -p use_sim_time:=true
+python3 ~/thesis_ws/bridges/ekf_bridge.py --ros-args -p use_sim_time:=true
 while ! [ -f /tmp/thesis_sim_stop ]; do sleep 0.3; done
 EOF
 
@@ -145,7 +145,7 @@ echo "Waiting 15 s for SITL + ROS2 clock bridge..."
 sleep 15
 source /opt/ros/jazzy/setup.bash
 source ~/venv-ardupilot/bin/activate
-python3 ~/thesis_ws/imu_bridge.py --ros-args -p use_sim_time:=true
+python3 ~/thesis_ws/bridges/imu_bridge.py --ros-args -p use_sim_time:=true
 while ! [ -f /tmp/thesis_sim_stop ]; do sleep 0.3; done
 EOF
 

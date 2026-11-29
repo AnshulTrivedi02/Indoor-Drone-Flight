@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Evaluate a recorded trial's EKF pose estimate against ground truth using evo.
 #
-# Usage: ./evaluate_trial.sh <trial_name>
+# Usage: ./scripts/evaluate_trial.sh <trial_name>
 #
 # Runs evo_ape and evo_rpe (translation-part ATE/RPE) plus an evo_traj
 # comparison, reading directly from the trial's ROS2 bag via evo's bag2

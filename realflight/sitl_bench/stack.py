@@ -58,7 +58,7 @@ class Stack:
         self.procs = {}
         self.cwd = f"{HOME}/thesis_data/wbench/sitl_cwd"
         self.renv = ros_env()
-        self.penv = dict(os.environ, PYTHONPATH=REPO, MAVLINK20="1", **ISO)
+        self.penv = dict(os.environ, PYTHONPATH=REPO + "/bridges:" + REPO, MAVLINK20="1", **ISO)
         # the watcher's check defaults (wbench4, `bench.py --checks all`: the F7 yaw check with the fixed SITL tie 90 and
         # the M2 velocity check ON; otherwise both off, as in every earlier bench session)
         self.wdef = dict(yaw_check="off", yaw_tie="origin", vel_check="off")
@@ -126,8 +126,8 @@ class Stack:
             ["gz", "topic", "-l"], capture_output=True, text=True, timeout=5, env=gz_env).stdout, 90, need=("gz",))
         defaults = [f"{AP}/Tools/autotest/default_params/copter.parm",
                     f"{AP}/Tools/autotest/default_params/gazebo-iris.parm",
-                    f"{REPO}/lidar_rangefinder.parm",
-                    f"{REPO}/flow_ekf.parm",
+                    f"{REPO}/params/lidar_rangefinder.parm",
+                    f"{REPO}/params/flow_ekf.parm",
                     f"{REPO}/realflight/sitl_bench/params/wbench_ekf3_flow.parm",
                     f"{REPO}/realflight/params/watcher_fc.parm"]
         if self.ground:
@@ -164,16 +164,16 @@ class Stack:
                               "/downward_camera/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo"],
                    env=self.renv)
         # the thesis stack's rangefinder path (amendment A4): Gazebo gpu_lidar -> lidar_bridge.py -> DISTANCE_SENSOR
-        self.spawn("lidar_bridge", [VENV_PY, f"{REPO}/lidar_bridge.py", "--ros-args", "-p", "use_sim_time:=true"],
+        self.spawn("lidar_bridge", [VENV_PY, f"{REPO}/bridges/lidar_bridge.py", "--ros-args", "-p", "use_sim_time:=true"],
                    env=self.renv)
         # the thesis camera-flow path (amendment A5): flow_tracker (attitude via /attitude/angular_rates is only for its
         # characterisation output) -> flow_bridge -> OPTICAL_FLOW on 14553
-        self.spawn("attitude_bridge", [VENV_PY, f"{REPO}/attitude_bridge.py", "--ros-args", "-p", "use_sim_time:=true"],
+        self.spawn("attitude_bridge", [VENV_PY, f"{REPO}/bridges/attitude_bridge.py", "--ros-args", "-p", "use_sim_time:=true"],
                    env=self.renv)
         self.spawn("flow_tracker_real", ["ros2", "run", "optical_flow_node", "flow_tracker", "--ros-args", "-p",
                                          "use_sim_time:=true", "-p", "ransac_seed:=42"], env=self.renv)
         self.spawn("flow_bridge_real", self.flow_bridge_cmd(), env=self.renv)
-        self.spawn("gtpub", ["python3", f"{REPO}/ground_truth_pub.py", WORLD], env=self.renv)
+        self.spawn("gtpub", ["python3", f"{REPO}/bridges/ground_truth_pub.py", WORLD], env=self.renv)
         self.spawn("forwarder", ["python3", "-m", "realflight.sitl_bench.mocap_forwarder",
                                  "--dest", f"127.0.0.1:{P['mocap']}", "--dest", f"127.0.0.1:{P['observer_mocap']}",
                                  "--ctl-port", str(P["fwd_ctl"]), "--log", os.path.join(self.out, "forwarder.csv")],
@@ -186,7 +186,7 @@ class Stack:
         if self.flow_bias_on:
             return [VENV_PY, "-m", "realflight.sitl_bench.flow_bias_bridge", "--ctl-port", str(P["flow_ctl"]),
                     "--log", os.path.join(self.out, "flow_bias.csv"), "--ros-args", "-p", "use_sim_time:=true"]
-        return [VENV_PY, f"{REPO}/flow_bridge.py", "--ros-args", "-p", "use_sim_time:=true"]
+        return [VENV_PY, f"{REPO}/bridges/flow_bridge.py", "--ros-args", "-p", "use_sim_time:=true"]
 
     def flow_bias(self, **kw):
         """wbench5_m2r: {"mode": "pass"} or {"mode": "bias", "v": .., "ramp_s": .., "max_rad": ..} to the bias bridge."""
@@ -223,7 +223,7 @@ class Stack:
                     "sitl_bench.dep_stub", "sitl_bench.flight_script", "realflight.watcher.mocap_watch",
                     "realflight.watcher.sidecars", f"serial2=udpclient:127.0.0.1:{P['op']}",
                     f"--out 127.0.0.1:{P['fs']}", f"/world/{WORLD}/dynamic_pose/info@geometry_msgs",
-                    f"ground_truth_pub.py {WORLD}", f"{REPO}/lidar_bridge.py", f"{REPO}/flow_bridge.py", f"{REPO}/attitude_bridge.py",
+                    f"ground_truth_pub.py {WORLD}", f"{REPO}/bridges/lidar_bridge.py", f"{REPO}/bridges/flow_bridge.py", f"{REPO}/bridges/attitude_bridge.py",
                     "optical_flow_node/flow_tracker", "/downward_camera/image@sensor_msgs",
                     "sitl_bench.flow_bias_bridge"):
             subprocess.run(["pkill", "-9", "-f", "--", pat])
