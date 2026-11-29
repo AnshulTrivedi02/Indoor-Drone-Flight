@@ -1,0 +1,63 @@
+{
+ "trial": "dsn_blank_r1",
+ "mode": "step2",
+ "window_s": [
+  30.409,
+  331.031
+ ],
+ "offline_dejitter": {
+  "period_ms": 3.0005690103695444,
+  "resid_std_ms": 3.402602014806865,
+  "resid_maxabs_ms": 13.539443817535357
+ },
+ "step2": {
+  "variant": "step2_offline_stream",
+  "keyframes": 10048,
+  "keyframes_offline": 10048,
+  "same_keyframe_times": true,
+  "n_flow": 501,
+  "n_flow_offline": 501,
+  "n_range": 10047,
+  "n_range_offline": 10047,
+  "dpos_m": {
+   "max": 8.393057632970114e-07,
+   "rms": 5.003156812523161e-07,
+   "end": 4.4070299176659607e-07
+  },
+  "dyaw_deg": {
+   "max": 0.0,
+   "end": 0.0
+  },
+  "reference": "fgo_traj.tum",
+  "dyaw_deg_node_rpy_vs_offline_quat": {
+   "max": 8.405008256748361e-05
+  },
+  "step_ms": {
+   "median": 2.9994294999999997,
+   "p95": 12.25520734999998,
+   "p99": 20.963702610000002
+  },
+  "reinits": 0,
+  "valid_end": true,
+  "dbgz_deg_per_min_max": 0.0,
+  "validity": {
+   "valid_pct_cruise": 1.2750859297039583,
+   "changes_rel_cruise_s": [
+    [
+     3.84,
+     0
+    ],
+    [
+     316.07,
+     1
+    ]
+   ]
+  },
+  "wall_s": 45.48943214106839,
+  "FE1": true,
+  "FE2": true,
+  "FE4": true,
+  "FE3": true
+ },
+ "pass": true
+}

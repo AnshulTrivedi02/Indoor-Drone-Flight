@@ -1,0 +1,71 @@
+{
+ "log": "blank",
+ "events": 44854,
+ "window_s": [
+  30.409,
+  331.031
+ ],
+ "events_in_window": 40262,
+ "dt_step_s": 0.01500275969329735,
+ "E1_E2": {
+  "max_m": 0.8414617450045679,
+  "rms_m": 0.22996210931184527,
+  "at_end_m": 0.6142868579374793,
+  "band": "diff <= 0.05 + 1e-4 x offline displacement from cruise start (per event)",
+  "worst_margin_ratio": 0.7958675271032086,
+  "offline_disp_end_m": 14411.806076082275,
+  "pass": true
+ },
+ "E3": {
+  "max_deg": 0.0001327778999243654,
+  "pass": true
+ },
+ "E4": {
+  "max_gyro_z_bias_deg_per_min": 0.00011931290579107329,
+  "max_accel_bias_mps2": 9.148814632310937e-06,
+  "pass": true
+ },
+ "E5": {
+  "flow_x": {
+   "n": 9110,
+   "identical_frac": 1.0,
+   "accepted_python": 0,
+   "accepted_port": 0,
+   "count_rel_diff": 0.0
+  },
+  "flow_y": {
+   "n": 9110,
+   "identical_frac": 1.0,
+   "accepted_python": 0,
+   "accepted_port": 0,
+   "count_rel_diff": 0.0
+  },
+  "range": {
+   "n": 9110,
+   "identical_frac": 1.0,
+   "accepted_python": 9110,
+   "accepted_port": 9110,
+   "count_rel_diff": 0.0
+  },
+  "yaw_pseudo": {
+   "n": 2004,
+   "identical_frac": 1.0,
+   "accepted_python": 444,
+   "accepted_port": 444,
+   "count_rel_diff": 0.0
+  },
+  "pass": true
+ },
+ "diag_first_divergence": {
+  "event": 4295,
+  "type": 0,
+  "t": 45.736028,
+  "dpos_m": 1.000283173644631e-06,
+  "dyaw_deg": 5.646146114971487e-08
+ },
+ "diag_first_event_diff": {
+  "dpos_m": 5.72981662117012e-11,
+  "dyaw_deg": 1.3557305163019127e-09
+ },
+ "pass": true
+}

@@ -1,0 +1,100 @@
+{
+ "trial": "O_r1",
+ "markers_bag_s": {
+  "OUTBACK ALIGN START": 30.236462168560312,
+  "OUTBACK OUT START": 40.2385740435648,
+  "GNSS OFF": 80.2750274568328,
+  "OUTBACK BACK START": 143.2603263561111,
+  "GNSS ON": 203.35801555707562,
+  "OUTBACK END": 243.28144510615607
+ },
+ "indoor_s": 123.08298810024282,
+ "tracks": {
+  "EKF3 live": {
+   "indoor_rmse_m": 1.4226897349785146,
+   "indoor_max_m": 3.520084213075764,
+   "err_at_return_m": 3.5335616802406946,
+   "err_10s_after_return_m": 0.03323874759591374,
+   "max_step_after_return_m": 4.095349815487083,
+   "max_step_before_off_m": 0.050804196760999704
+  },
+  "UKF live": {
+   "indoor_rmse_m": 0.8380727245736178,
+   "indoor_max_m": 2.5053689350268726,
+   "err_at_return_m": 2.5053689350268726,
+   "err_10s_after_return_m": 0.009184495095706582,
+   "max_step_after_return_m": 2.439206527588839,
+   "max_step_before_off_m": 0.00906350086887217
+  },
+  "RTS-UKF (hindsight)": {
+   "indoor_rmse_m": 0.5750143733294194,
+   "indoor_max_m": 1.0336069939648773,
+   "err_at_return_m": 0.016130722394160517,
+   "err_10s_after_return_m": 0.007867957799397968,
+   "max_step_after_return_m": 0.007527006642752996,
+   "max_step_before_off_m": 0.0075440811899123855
+  },
+  "RTS-UKF (hindsight, cap-free forward pass)": {
+   "indoor_rmse_m": 0.597465156220515,
+   "indoor_max_m": 1.0717549238920439,
+   "err_at_return_m": 0.017302327579468865,
+   "err_10s_after_return_m": 0.007861401035834704,
+   "max_step_after_return_m": 0.0075280112247531695,
+   "max_step_before_off_m": 0.007544081189915938
+  },
+  "FGO live": {
+   "indoor_rmse_m": 0.8284554189394465,
+   "indoor_max_m": 2.501064290545753,
+   "err_at_return_m": 2.501064290545753,
+   "err_10s_after_return_m": 0.0072253488223117356,
+   "max_step_after_return_m": 2.1391882018265713,
+   "max_step_before_off_m": 0.019211580596088244
+  },
+  "FGO hindsight (whole-flight batch)": {
+   "indoor_rmse_m": 0.5886197641729227,
+   "indoor_max_m": 1.0611162838019041,
+   "err_at_return_m": 0.01846686017722932,
+   "err_10s_after_return_m": 0.0059005795985947705,
+   "max_step_after_return_m": 0.01804897498474562,
+   "max_step_before_off_m": 0.018069131744497854
+  }
+ },
+ "ekf3": {
+  "source_set_changes": [
+   [
+    5.231718594245574,
+    1
+   ],
+   [
+    14.833437929204141,
+    0
+   ],
+   [
+    84.64868692401876,
+    1
+   ],
+   [
+    207.67471099671104,
+    0
+   ]
+  ],
+  "posTimeout_frac_indoor": 0.9178861788617886,
+  "last_reset_delta_after_return_NE_m": [
+   0.0,
+   0.0
+  ],
+  "origin_EN": [
+   -0.0024290836966584495,
+   -14.974999126604239
+  ]
+ },
+ "gates": {
+  "G1": true,
+  "G2": true,
+  "G3_using_gps_5s_before_off": 1.0,
+  "G3": true,
+  "G4_room_ukf": true,
+  "G4_room_fgo": true,
+  "PASS": true
+ }
+}

@@ -1,0 +1,5 @@
+[INFO] [1790213428.799855720] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/forward_camera/image (gz.msgs.Image) -> /forward_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1790213428.802105956] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/forward_camera/image (sensor_msgs/msg/Image) -> /forward_camera/image (gz.msgs.Image)] (Lazy 0)
+[INFO] [1790213428.802615330] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/downward_camera/image (gz.msgs.Image) -> /downward_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1790213428.802842618] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/downward_camera/image (sensor_msgs/msg/Image) -> /downward_camera/image (gz.msgs.Image)] (Lazy 0)
+[INFO] [1790213435.397777057] [rclcpp]: signal_handler(SIGINT/SIGTERM)

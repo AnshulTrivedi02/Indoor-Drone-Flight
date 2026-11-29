@@ -1,0 +1,220 @@
+{
+ "fwdplainc_tex_r1": {
+  "UKF_hard": {
+   "yaw_rms_deg": 3.1250493931296566,
+   "yaw_max_deg": 7.037413605059481,
+   "xtrack_max_m": 5.649806260281791,
+   "n_in_region": 5563,
+   "wrong": 783,
+   "wrong_accepted": 244,
+   "correct": 4457,
+   "correct_rejected": 4180,
+   "lockout_episodes": 1
+  },
+  "FGO_hard": {
+   "yaw_rms_deg": 1.357329116589847,
+   "yaw_max_deg": 8.326456000834321,
+   "xtrack_max_m": 0.3793097200405727,
+   "n_in_region": 5563,
+   "wrong": 783,
+   "wrong_accepted": 72,
+   "correct": 4457,
+   "correct_rejected": 193,
+   "lockout_episodes": 1
+  },
+  "FGO_robust": {
+   "yaw_rms_deg": 1.988145481699191,
+   "yaw_max_deg": 9.040859680832446,
+   "xtrack_max_m": 0.8411577200405727,
+   "n_in_region": 5563,
+   "wrong": 783,
+   "wrong_accepted": 21,
+   "correct": 4457,
+   "correct_rejected": 787,
+   "lockout_episodes": 2
+  }
+ },
+ "fwdplainc_tex_r2": {
+  "UKF_hard": {
+   "yaw_rms_deg": 2.737150730826182,
+   "yaw_max_deg": 5.459421695689588,
+   "xtrack_max_m": 4.528838664602556,
+   "n_in_region": 5507,
+   "wrong": 711,
+   "wrong_accepted": 158,
+   "correct": 4435,
+   "correct_rejected": 3759,
+   "lockout_episodes": 3
+  },
+  "FGO_hard": {
+   "yaw_rms_deg": 4.223664694210707,
+   "yaw_max_deg": 14.730957541107353,
+   "xtrack_max_m": 3.558215446724494,
+   "n_in_region": 5507,
+   "wrong": 711,
+   "wrong_accepted": 61,
+   "correct": 4435,
+   "correct_rejected": 233,
+   "lockout_episodes": 1
+  },
+  "FGO_robust": {
+   "yaw_rms_deg": 1.9505620810244095,
+   "yaw_max_deg": 11.210873253332739,
+   "xtrack_max_m": 0.7210436377105246,
+   "n_in_region": 5507,
+   "wrong": 711,
+   "wrong_accepted": 28,
+   "correct": 4435,
+   "correct_rejected": 722,
+   "lockout_episodes": 1
+  }
+ },
+ "fwdplainc_tex_r3": {
+  "UKF_hard": {
+   "yaw_rms_deg": 1.462748541317476,
+   "yaw_max_deg": 4.588295164998191,
+   "xtrack_max_m": 1.3751968012727518,
+   "n_in_region": 5526,
+   "wrong": 766,
+   "wrong_accepted": 68,
+   "correct": 4399,
+   "correct_rejected": 1247,
+   "lockout_episodes": 2
+  },
+  "FGO_hard": {
+   "yaw_rms_deg": 1.5684220780811082,
+   "yaw_max_deg": 12.132299275607979,
+   "xtrack_max_m": 0.5083234222130725,
+   "n_in_region": 5526,
+   "wrong": 766,
+   "wrong_accepted": 70,
+   "correct": 4399,
+   "correct_rejected": 193,
+   "lockout_episodes": 1
+  },
+  "FGO_robust": {
+   "yaw_rms_deg": 1.5253193077417815,
+   "yaw_max_deg": 8.456988761360373,
+   "xtrack_max_m": 0.4110829028033942,
+   "n_in_region": 5526,
+   "wrong": 766,
+   "wrong_accepted": 27,
+   "correct": 4399,
+   "correct_rejected": 737,
+   "lockout_episodes": 1
+  }
+ },
+ "fwdc_tex_r1": {
+  "UKF_hard": {
+   "yaw_rms_deg": 0.1463365115589647,
+   "yaw_max_deg": 0.3289510103460182,
+   "xtrack_max_m": 1.8570773428305876,
+   "n_in_region": 365,
+   "wrong": 3,
+   "wrong_accepted": 0,
+   "correct": 355,
+   "correct_rejected": 72,
+   "lockout_episodes": 0
+  },
+  "FGO_hard": {
+   "yaw_rms_deg": 0.36043045418253883,
+   "yaw_max_deg": 2.9562940287135606,
+   "xtrack_max_m": 0.09041424278201246,
+   "n_in_region": 365,
+   "wrong": 3,
+   "wrong_accepted": 1,
+   "correct": 355,
+   "correct_rejected": 4,
+   "lockout_episodes": 0
+  },
+  "FGO_robust": {
+   "yaw_rms_deg": 0.29101591143235356,
+   "yaw_max_deg": 2.1115478383546287,
+   "xtrack_max_m": 0.09173324278201246,
+   "n_in_region": 365,
+   "wrong": 3,
+   "wrong_accepted": 0,
+   "correct": 355,
+   "correct_rejected": 65,
+   "lockout_episodes": 0
+  }
+ },
+ "fwdc_tex_r2": {
+  "UKF_hard": {
+   "yaw_rms_deg": 0.1449642961054996,
+   "yaw_max_deg": 0.42664254745483515,
+   "xtrack_max_m": 1.5226889426250598,
+   "n_in_region": 361,
+   "wrong": 5,
+   "wrong_accepted": 0,
+   "correct": 347,
+   "correct_rejected": 55,
+   "lockout_episodes": 0
+  },
+  "FGO_hard": {
+   "yaw_rms_deg": 0.31272810164713943,
+   "yaw_max_deg": 1.6187165160756705,
+   "xtrack_max_m": 0.2503198327631441,
+   "n_in_region": 361,
+   "wrong": 5,
+   "wrong_accepted": 0,
+   "correct": 347,
+   "correct_rejected": 5,
+   "lockout_episodes": 0
+  },
+  "FGO_robust": {
+   "yaw_rms_deg": 0.2887049937400964,
+   "yaw_max_deg": 1.4077568556158448,
+   "xtrack_max_m": 0.24907383276314418,
+   "n_in_region": 361,
+   "wrong": 5,
+   "wrong_accepted": 0,
+   "correct": 347,
+   "correct_rejected": 61,
+   "lockout_episodes": 0
+  }
+ },
+ "fwdc_tex_r3": {
+  "UKF_hard": {
+   "yaw_rms_deg": 0.18079436974310328,
+   "yaw_max_deg": 0.5173601662247818,
+   "xtrack_max_m": 1.8446172565726997,
+   "n_in_region": 358,
+   "wrong": 2,
+   "wrong_accepted": 0,
+   "correct": 347,
+   "correct_rejected": 65,
+   "lockout_episodes": 0
+  },
+  "FGO_hard": {
+   "yaw_rms_deg": 0.3106198504150562,
+   "yaw_max_deg": 1.5191763546875763,
+   "xtrack_max_m": 0.10401074190331888,
+   "n_in_region": 358,
+   "wrong": 2,
+   "wrong_accepted": 0,
+   "correct": 347,
+   "correct_rejected": 3,
+   "lockout_episodes": 0
+  },
+  "FGO_robust": {
+   "yaw_rms_deg": 0.2994620764856231,
+   "yaw_max_deg": 1.4066446108489365,
+   "xtrack_max_m": 0.10521874190331888,
+   "n_in_region": 358,
+   "wrong": 2,
+   "wrong_accepted": 0,
+   "correct": 347,
+   "correct_rejected": 50,
+   "lockout_episodes": 0
+  }
+ },
+ "decision": {
+  "lockout_total": {
+   "UKF_hard": 6,
+   "FGO_robust": 4
+  },
+  "robust_lower_yaw_max_on": 0,
+  "robust_FGO_better": false
+ }
+}

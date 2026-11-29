@@ -1,0 +1,18 @@
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="iris_with_standoffs"]/link[@name="base_link"]/sensor[@name="downward_camera"]/gz_frame_id:/home/makerspace/thesis_ws/sim/models/iris_fwd_standoffs/model.sdf:L236]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="iris_with_standoffs"]/link[@name="base_link"]/sensor[@name="forward_camera"]/gz_frame_id:/home/makerspace/thesis_ws/sim/models/iris_fwd_standoffs/model.sdf:L264]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="iris_with_standoffs"]/link[@name="base_link"]/sensor[@name="downward_lidar"]/gz_frame_id:/home/makerspace/thesis_ws/sim/models/iris_fwd_standoffs/model.sdf:L284]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="iris_with_standoffs"]/link[@name="imu_link"]/sensor[@name="imu_sensor"]/gz_frame_id:/home/makerspace/thesis_ws/sim/models/iris_fwd_standoffs/model.sdf:L327]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+libEGL warning: pci id for fd 64: 10de:1cb6, driver (null)
+
+pci id for fd 65: 10de:1cb6, driver (null)
+pci id for fd 66: 10de:1cb6, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 64: 10de:1cb6, driver (null)
+
+pci id for fd 65: 10de:1cb6, driver (null)
+pci id for fd 66: 10de:1cb6, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 64: 10de:1cb6, driver (null)
+
+[1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m

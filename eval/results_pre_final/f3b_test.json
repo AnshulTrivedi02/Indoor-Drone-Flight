@@ -1,0 +1,204 @@
+{
+ "fwdc_tex_r1": {
+  "UKF_d10": {
+   "convergence_s": null,
+   "xtrack_peak_m": 980958296.8254393,
+   "xtrack_int_60s_ms": 7726382901.819879,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 67031.25391679216
+  },
+  "FGO_d10": {
+   "convergence_s": 0.006071999999999633,
+   "xtrack_peak_m": 0.08802924278201246,
+   "xtrack_int_60s_ms": 0.35820171642197707,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5030469645593572
+  },
+  "UKF_d30": {
+   "convergence_s": null,
+   "xtrack_peak_m": 811709991.2966882,
+   "xtrack_int_60s_ms": 768367719.0286055,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 73533.14445251759
+  },
+  "FGO_d30": {
+   "convergence_s": 0.006071999999999633,
+   "xtrack_peak_m": 0.09330524278201247,
+   "xtrack_int_60s_ms": 0.2638926140510459,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5030467570302992
+  },
+  "UKF_d60": {
+   "convergence_s": null,
+   "xtrack_peak_m": 693484304.8434523,
+   "xtrack_int_60s_ms": 1895381560.279654,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 72380.99601001975
+  },
+  "FGO_d60": {
+   "convergence_s": 0.006071999999999633,
+   "xtrack_peak_m": 0.09235224278201246,
+   "xtrack_int_60s_ms": 0.2164325193890344,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5030485592676812
+  },
+  "UKF_d90": {
+   "convergence_s": null,
+   "xtrack_peak_m": 479414564.2141113,
+   "xtrack_int_60s_ms": 1929084877.074389,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 71212.56109650651
+  },
+  "FGO_d90": {
+   "convergence_s": 0.006071999999999633,
+   "xtrack_peak_m": 0.07365824278201247,
+   "xtrack_int_60s_ms": 0.5983238462083944,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5030549755087653
+  },
+  "fgo_le_ukf_all_deltas": true,
+  "ratio": [
+   4.6360854875262e-11,
+   3.434457324478275e-10,
+   1.1418941912524509e-10,
+   3.1015941979484085e-10
+  ],
+  "ratio_decreasing": false
+ },
+ "fwdc_tex_r2": {
+  "UKF_d10": {
+   "convergence_s": null,
+   "xtrack_peak_m": 3755108546.546838,
+   "xtrack_int_60s_ms": 5548737139.322192,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 69179.98878484758
+  },
+  "FGO_d10": {
+   "convergence_s": 0.05746300000000204,
+   "xtrack_peak_m": 0.37049853673016653,
+   "xtrack_int_60s_ms": 21.083563357450895,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5028653066796093
+  },
+  "UKF_d30": {
+   "convergence_s": null,
+   "xtrack_peak_m": 1524700664.476525,
+   "xtrack_int_60s_ms": 6166431711.88555,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 72124.73416820545
+  },
+  "FGO_d30": {
+   "convergence_s": 0.05746300000000204,
+   "xtrack_peak_m": 0.366644378241606,
+   "xtrack_int_60s_ms": 20.969178930437398,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5028653007102968
+  },
+  "UKF_d60": {
+   "convergence_s": null,
+   "xtrack_peak_m": 3426253313.749934,
+   "xtrack_int_60s_ms": 9517648721.955893,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 73032.48512573926
+  },
+  "FGO_d60": {
+   "convergence_s": 0.05746300000000204,
+   "xtrack_peak_m": 0.37044945163479953,
+   "xtrack_int_60s_ms": 21.540971474390396,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5028652659883374
+  },
+  "UKF_d90": {
+   "convergence_s": null,
+   "xtrack_peak_m": 946948035.1501378,
+   "xtrack_int_60s_ms": 5594063442.985582,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 71535.13806772674
+  },
+  "FGO_d90": {
+   "convergence_s": 3.057463000000002,
+   "xtrack_peak_m": 1.5011323079666197,
+   "xtrack_int_60s_ms": 31.8410729799169,
+   "first40_accepted": 0,
+   "first40_pred_sigma_deg": 27.769856096941506
+  },
+  "fgo_le_ukf_all_deltas": true,
+  "ratio": [
+   3.799704838789023e-09,
+   3.4005369572195453e-09,
+   2.263266075863713e-09,
+   5.691939911736707e-09
+  ],
+  "ratio_decreasing": false
+ },
+ "fwdc_tex_r3": {
+  "UKF_d10": {
+   "convergence_s": null,
+   "xtrack_peak_m": 1211034817.4855013,
+   "xtrack_int_60s_ms": 3859397294.8891525,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 67222.28780325767
+  },
+  "FGO_d10": {
+   "convergence_s": 0.03165400000000318,
+   "xtrack_peak_m": 0.09846374190331887,
+   "xtrack_int_60s_ms": 0.2417435550215558,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5030952522961959
+  },
+  "UKF_d30": {
+   "convergence_s": 302.167485,
+   "xtrack_peak_m": 1864972460.4542513,
+   "xtrack_int_60s_ms": 11188197826.103876,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 71837.91885730447
+  },
+  "FGO_d30": {
+   "convergence_s": 0.03165400000000318,
+   "xtrack_peak_m": 0.10163374190331888,
+   "xtrack_int_60s_ms": 0.18650910919492208,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5030950090457862
+  },
+  "UKF_d60": {
+   "convergence_s": null,
+   "xtrack_peak_m": 156804012643.00894,
+   "xtrack_int_60s_ms": 1625421523.3614001,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 71853.58497155143
+  },
+  "FGO_d60": {
+   "convergence_s": 0.03165400000000318,
+   "xtrack_peak_m": 0.09701474190331888,
+   "xtrack_int_60s_ms": 0.09900405524985671,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.503096645901207
+  },
+  "UKF_d90": {
+   "convergence_s": null,
+   "xtrack_peak_m": 3488100279.0379357,
+   "xtrack_int_60s_ms": 12488629978.112608,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 68647.8019021182
+  },
+  "FGO_d90": {
+   "convergence_s": 0.03165400000000318,
+   "xtrack_peak_m": 0.07348974190331888,
+   "xtrack_int_60s_ms": 0.9869440260552456,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5031027968619286
+  },
+  "fgo_le_ukf_all_deltas": true,
+  "ratio": [
+   6.263764431344947e-11,
+   1.6670165480964785e-11,
+   6.090977252787608e-11,
+   7.902740555088504e-11
+  ],
+  "ratio_decreasing": false
+ },
+ "decision": {
+  "a_fgo_at_least_as_fast": true,
+  "b_advantage_grows": false
+ }
+}

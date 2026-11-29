@@ -1,0 +1,54 @@
+{
+ "trial": "dsn_tex_r2",
+ "mode": "step2",
+ "window_s": [
+  30.556,
+  333.044
+ ],
+ "offline_dejitter": {
+  "period_ms": 3.0005684606476883,
+  "resid_std_ms": 3.3931968196447597,
+  "resid_maxabs_ms": 12.810498845453822
+ },
+ "step2": {
+  "variant": "step2_offline_stream",
+  "keyframes": 10144,
+  "keyframes_offline": 10144,
+  "same_keyframe_times": true,
+  "n_flow": 9952,
+  "n_flow_offline": 9952,
+  "n_range": 10143,
+  "n_range_offline": 10143,
+  "dpos_m": {
+   "max": 8.549210584715152e-07,
+   "rms": 4.992148067423227e-07,
+   "end": 4.121631766074783e-07
+  },
+  "dyaw_deg": {
+   "max": 0.0,
+   "end": 0.0
+  },
+  "reference": "fgo_traj.tum",
+  "dyaw_deg_node_rpy_vs_offline_quat": {
+   "max": 8.169659136127894e-05
+  },
+  "step_ms": {
+   "median": 18.1566775,
+   "p95": 20.703472650000005,
+   "p99": 35.037838949999994
+  },
+  "reinits": 0,
+  "valid_end": true,
+  "dbgz_deg_per_min_max": 0.0,
+  "validity": {
+   "valid_pct_cruise": 100.0,
+   "changes_rel_cruise_s": []
+  },
+  "wall_s": 189.94045147497673,
+  "FE1": true,
+  "FE2": true,
+  "FE4": true,
+  "FE3": true
+ },
+ "pass": true
+}

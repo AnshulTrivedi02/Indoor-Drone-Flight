@@ -1,0 +1,380 @@
+{
+ "window_def": {
+  "source": "ukf/ground_truth.tum",
+  "speed_mps": 0.3,
+  "boxcar_s": 0.42,
+  "rule": "largest contiguous run",
+  "metric": "evo -a (cruise)"
+ },
+ "trials": {
+  "fwdplainc_tex_r1": {
+   "window_s": [
+    29.93,
+    332.138
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 147.175641477761,
+      "true_travel": 151.00488900000002,
+      "disp_ratio": 0.9746415659281136,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.075241
+     }
+    },
+    "UKF": {
+     "failure": {
+      "final_disp": 143.27984996823113,
+      "true_travel": 151.00874673961476,
+      "disp_ratio": 0.9488182178962745,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 5.023202
+     }
+    },
+    "FGO": {
+     "failure": {
+      "final_disp": 146.70772570833114,
+      "true_travel": 151.00210235586073,
+      "disp_ratio": 0.9715608155083219,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.523225
+     }
+    }
+   }
+  },
+  "fwdplainc_trans_r1": {
+   "window_s": [
+    29.881,
+    331.685
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.06607607891665486,
+      "true_travel": 150.804514,
+      "disp_ratio": 0.00043815716893364913,
+      "onset_gt_dist": 83.022076
+     },
+     "ate_a_cruise": {
+      "+0.00": 41.478765
+     }
+    },
+    "UKF": {
+     "failure": {
+      "final_disp": 989.387897888341,
+      "true_travel": 150.8151605621305,
+      "disp_ratio": 6.560268173309726,
+      "onset_gt_dist": 92.69340914811292
+     },
+     "ate_a_cruise": {
+      "+0.00": 138.243224
+     }
+    },
+    "FGO": {
+     "failure": {
+      "final_disp": 3457.856141942032,
+      "true_travel": 150.80506489344384,
+      "disp_ratio": 22.929310394085842,
+      "onset_gt_dist": 93.29772078359402
+     },
+     "ate_a_cruise": {
+      "+0.00": 725.766414
+     }
+    }
+   }
+  },
+  "fwdplainc_blank_r1": {
+   "window_s": [
+    29.789,
+    330.977
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.07696454441494473,
+      "true_travel": 150.503951,
+      "disp_ratio": 0.000511378896723746,
+      "onset_gt_dist": 15.083791
+     },
+     "ate_a_cruise": {
+      "+0.00": 43.452781
+     }
+    },
+    "UKF": {
+     "failure": {
+      "final_disp": 30263.660564341175,
+      "true_travel": 150.49945837084908,
+      "disp_ratio": 201.08816929937257,
+      "onset_gt_dist": 22.195500415726524
+     },
+     "ate_a_cruise": {
+      "+0.00": 8782.611809
+     }
+    },
+    "FGO": {
+     "failure": {
+      "final_disp": 27229.114953024513,
+      "true_travel": 150.48839762893942,
+      "disp_ratio": 180.93830077295118,
+      "onset_gt_dist": 19.39830511425481
+     },
+     "ate_a_cruise": {
+      "+0.00": 7900.842356
+     }
+    }
+   }
+  },
+  "fwdplainc_tex_r2": {
+   "window_s": [
+    30.049,
+    331.306
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 146.7959803067134,
+      "true_travel": 150.537347,
+      "disp_ratio": 0.9751465880869642,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.056744
+     }
+    },
+    "UKF": {
+     "failure": {
+      "final_disp": 125.40329888490935,
+      "true_travel": 150.53247227957783,
+      "disp_ratio": 0.8330647665973552,
+      "onset_gt_dist": 127.82613364552739
+     },
+     "ate_a_cruise": {
+      "+0.00": 11.194393
+     }
+    },
+    "FGO": {
+     "failure": {
+      "final_disp": 146.29653707988228,
+      "true_travel": 150.5297036194715,
+      "disp_ratio": 0.9718781978718941,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.50606
+     }
+    }
+   }
+  },
+  "fwdplainc_trans_r2": {
+   "window_s": [
+    29.951,
+    331.586
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.17686549147304004,
+      "true_travel": 150.704326,
+      "disp_ratio": 0.0011735926643077256,
+      "onset_gt_dist": 82.98868
+     },
+     "ate_a_cruise": {
+      "+0.00": 41.440278
+     }
+    },
+    "UKF": {
+     "failure": {
+      "final_disp": 998.5899583638067,
+      "true_travel": 150.72234790438688,
+      "disp_ratio": 6.625360951763292,
+      "onset_gt_dist": 93.81757500145618
+     },
+     "ate_a_cruise": {
+      "+0.00": 129.504236
+     }
+    },
+    "FGO": {
+     "failure": {
+      "final_disp": 2535.002765801123,
+      "true_travel": 150.71684628329888,
+      "disp_ratio": 16.819637806354695,
+      "onset_gt_dist": 94.04472809524074
+     },
+     "ate_a_cruise": {
+      "+0.00": 557.392222
+     }
+    }
+   }
+  },
+  "fwdplainc_blank_r2": {
+   "window_s": [
+    30.098,
+    331.669
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.07335884963656396,
+      "true_travel": 150.704326,
+      "disp_ratio": 0.0004867733500666992,
+      "onset_gt_dist": 15.13945
+     },
+     "ate_a_cruise": {
+      "+0.00": 43.510757
+     }
+    },
+    "UKF": {
+     "failure": {
+      "final_disp": 30241.451728909487,
+      "true_travel": 150.69475535722995,
+      "disp_ratio": 200.68018729132618,
+      "onset_gt_dist": 33.53587687176743
+     },
+     "ate_a_cruise": {
+      "+0.00": 9294.262824
+     }
+    },
+    "FGO": {
+     "failure": {
+      "final_disp": 28106.499694405957,
+      "true_travel": 150.68690429535434,
+      "disp_ratio": 186.5225105382464,
+      "onset_gt_dist": 19.563750280790455
+     },
+     "ate_a_cruise": {
+      "+0.00": 7708.285952
+     }
+    }
+   }
+  },
+  "fwdplainc_tex_r3": {
+   "window_s": [
+    29.999,
+    331.784
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 146.90151355241662,
+      "true_travel": 150.748855,
+      "disp_ratio": 0.9744784698525015,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.082146
+     }
+    },
+    "UKF": {
+     "failure": {
+      "final_disp": 126.99931854707346,
+      "true_travel": 150.80608950692127,
+      "disp_ratio": 0.8421365407876636,
+      "onset_gt_dist": 130.35033565265863
+     },
+     "ate_a_cruise": {
+      "+0.00": 10.818971
+     }
+    },
+    "FGO": {
+     "failure": {
+      "final_disp": 146.19441981832665,
+      "true_travel": 150.80104457074907,
+      "disp_ratio": 0.9694523021008572,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.716526
+     }
+    }
+   }
+  },
+  "fwdplainc_trans_r3": {
+   "window_s": [
+    29.768,
+    331.256
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.07824150061188755,
+      "true_travel": 150.626403,
+      "disp_ratio": 0.0005194408088725822,
+      "onset_gt_dist": 82.98868
+     },
+     "ate_a_cruise": {
+      "+0.00": 41.440708
+     }
+    },
+    "UKF": {
+     "failure": {
+      "final_disp": 909.1104303737079,
+      "true_travel": 150.64593812793035,
+      "disp_ratio": 6.034749039178742,
+      "onset_gt_dist": 92.67203135778338
+     },
+     "ate_a_cruise": {
+      "+0.00": 134.863363
+     }
+    },
+    "FGO": {
+     "failure": {
+      "final_disp": 2741.975301347209,
+      "true_travel": 150.64590601716748,
+      "disp_ratio": 18.20145912916303,
+      "onset_gt_dist": 93.31034238751387
+     },
+     "ate_a_cruise": {
+      "+0.00": 583.729126
+     }
+    }
+   }
+  },
+  "fwdplainc_blank_r3": {
+   "window_s": [
+    30.247,
+    332.081
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.07990915858022783,
+      "true_travel": 150.782251,
+      "disp_ratio": 0.0005299639582925966,
+      "onset_gt_dist": 15.117187
+     },
+     "ate_a_cruise": {
+      "+0.00": 43.540103
+     }
+    },
+    "UKF": {
+     "failure": {
+      "final_disp": 39319.53468394206,
+      "true_travel": 150.8211113579366,
+      "disp_ratio": 260.70312259287675,
+      "onset_gt_dist": 20.203341021549825
+     },
+     "ate_a_cruise": {
+      "+0.00": 11422.737145
+     }
+    },
+    "FGO": {
+     "failure": {
+      "final_disp": 24033.13073265309,
+      "true_travel": 150.8170482092559,
+      "disp_ratio": 159.35287832518486,
+      "onset_gt_dist": 18.55082448601095
+     },
+     "ate_a_cruise": {
+      "+0.00": 7046.773068
+     }
+    }
+   }
+  }
+ }
+}
