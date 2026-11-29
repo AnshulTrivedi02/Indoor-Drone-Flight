@@ -22,7 +22,7 @@ velocity as a second experimental axis (see Experimental Design Notes).
 | Bridge        | `ros_gz_bridge` (standard, no custom config file)             |
 | Vision        | OpenCV (Python) — Shi-Tomasi + Lucas-Kanade in `flow_tracker.py` |
 | FGO library   | GTSAM (planned, not yet integrated)                           |
-| Evaluation    | `evo` for ATE / RPE, venv at `~/venv-evo`, wrapped by `evaluate_trial.sh` |
+| Evaluation    | `evo` for ATE / RPE, venv at `~/venv-evo`, wrapped by `scripts/evaluate_trial.sh` |
 | Language      | Australian English in all comments, docs, and prose            |
 
 ## Key Paths
@@ -57,22 +57,22 @@ velocity as a second experimental axis (see Experimental Design Notes).
 | Optical flow package        | `~/thesis_ws/src/optical_flow_node/`                                 |
 | Flow node entry point       | `~/thesis_ws/src/optical_flow_node/optical_flow_node/flow_tracker.py`|
 | **Message definitions**     | `~/thesis_ws/src/optical_flow_interfaces/msg/OpticalFlow.msg`        |
-| **Ground truth publisher**  | `~/thesis_ws/ground_truth_pub.py`                                    |
-| **Attitude bridge**         | `~/thesis_ws/attitude_bridge.py`                                     |
-| **LiDAR bridge**            | `~/thesis_ws/lidar_bridge.py`                                        |
-| **LiDAR RNGFND1 params**    | `~/thesis_ws/lidar_rangefinder.parm`                                 |
-| **Flow EKF bridge**         | `~/thesis_ws/flow_bridge.py`                                         |
-| **Flow EKF3 params**        | `~/thesis_ws/flow_ekf.parm`                                          |
-| **GNSS-denied params**      | `~/thesis_ws/gnss_denied.parm`                                       |
-| **No-yaw comparison params (used by `run_trial.sh` for all `dsn_*` and forward-camera datasets)** | `~/thesis_ws/gnss_denied_nomag.parm` (+ `sim_noise.parm`) — the three-way comparison config (METHODOLOGY "Comparison dataset — nomag") |
-| **EKF pose bridge**         | `~/thesis_ws/ekf_bridge.py`                                          |
-| **IMU bridge**               | `~/thesis_ws/imu_bridge.py`                                          |
+| **Ground truth publisher**  | `~/thesis_ws/bridges/ground_truth_pub.py`                                    |
+| **Attitude bridge**         | `~/thesis_ws/bridges/attitude_bridge.py`                                     |
+| **LiDAR bridge**            | `~/thesis_ws/bridges/lidar_bridge.py`                                        |
+| **LiDAR RNGFND1 params**    | `~/thesis_ws/params/lidar_rangefinder.parm`                                 |
+| **Flow EKF bridge**         | `~/thesis_ws/bridges/flow_bridge.py`                                         |
+| **Flow EKF3 params**        | `~/thesis_ws/params/flow_ekf.parm`                                          |
+| **GNSS-denied params**      | `~/thesis_ws/params/gnss_denied.parm`                                       |
+| **No-yaw comparison params (used by `run_trial.sh` for all `dsn_*` and forward-camera datasets)** | `~/thesis_ws/params/gnss_denied_nomag.parm` (+ `sim_noise.parm`) — the three-way comparison config (METHODOLOGY "Comparison dataset — nomag") |
+| **EKF pose bridge**         | `~/thesis_ws/bridges/ekf_bridge.py`                                          |
+| **IMU bridge**               | `~/thesis_ws/bridges/imu_bridge.py`                                          |
 | **evo venv**                 | `~/venv-evo`                                                         |
 | **FGO venv (GTSAM)**         | `~/venv-fgo` (gtsam 4.2.1 + rosbags; numpy 1.26 — kept separate from `venv-evo`'s numpy 2.x) |
 | **Estimators (UKF + FGO)**  | `~/thesis_ws/src/estimators/` (`ukf_core.py`, `measurement_models.py`, `fgo/`) |
-| **Trial recorder**          | `~/thesis_ws/record_trial.sh`                                        |
-| **Trial evaluator**         | `~/thesis_ws/evaluate_trial.sh`                                      |
-| **Resumable batch runner (use for datasets)** | `~/thesis_ws/run_resumable_batch.sh <conf> <batch>` — run in tmux; state in `~/thesis_data/batches/<batch>/` (`trials.log`, `STATUS`, `DONE`/`FAILED`); re-run the same command after a crash to resume (partial trial → `ABORTED.txt`, renamed aside) |
+| **Trial recorder**          | `~/thesis_ws/scripts/record_trial.sh`                                        |
+| **Trial evaluator**         | `~/thesis_ws/scripts/evaluate_trial.sh`                                      |
+| **Resumable batch runner (use for datasets)** | `~/thesis_ws/scripts/run_resumable_batch.sh <conf> <batch>` — run in tmux; state in `~/thesis_data/batches/<batch>/` (`trials.log`, `STATUS`, `DONE`/`FAILED`); re-run the same command after a crash to resume (partial trial → `ABORTED.txt`, renamed aside) |
 | ArduPilot dataflash logs    | `~/ardupilot/ArduCopter/logs/` (`.BIN` files, written by SITL)      |
 | Trial data output           | `~/thesis_data/trials/`                                              |
 
@@ -121,7 +121,7 @@ Paths note). Geometry is common to all of them:
   bin in every flight.
 - **Verified end to end:** all worlds fly full 300 s trials at RTF ≈ 0.74–0.92, and
   LiDAR reads the floor everywhere.
-- **Launch:** `./run_trial.sh --world <name> ...` (harness), or `./start_sim.sh <world>.sdf`
+- **Launch:** `./scripts/run_trial.sh --world <name> ...` (harness), or `./scripts/start_sim.sh <world>.sdf`
   (manual).
 - The ceiling is `corridor_ceiling` (visual-only, non-shadow-casting, underside at 5 m).
   The ceiling vs no-ceiling transition-flow effect size (+0.43 px/s, p = 0.31) must be
@@ -1320,19 +1320,19 @@ Run each terminal in order. Source commands are mandatory before ROS2 tools.
 
 ```bash
 # Degraded baseline (blank floor)
-./start_sim.sh
+./scripts/start_sim.sh
 
 # Nominal baseline (textured checkerboard floor)
-./start_sim.sh iris_textured.sdf
+./scripts/start_sim.sh iris_textured.sdf
 
 # Long-duration corridor worlds (see "Corridor Worlds" below) — nominal,
 # degraded, and mid-flight transition, all 20 m x 160 m
-./start_sim.sh corridor_textured.sdf
-./start_sim.sh corridor_blank.sdf
-./start_sim.sh corridor_transition.sdf
+./scripts/start_sim.sh corridor_textured.sdf
+./scripts/start_sim.sh corridor_blank.sdf
+./scripts/start_sim.sh corridor_transition.sdf
 
 # Tear down and close all tabs
-./stop_sim.sh
+./scripts/stop_sim.sh
 ```
 
 ### Manual launch (if needed)
@@ -1362,11 +1362,11 @@ cd ~/ardupilot/ArduCopter
   --out 127.0.0.1:14553 \
   --out 127.0.0.1:14554 \
   -A "--serial2=udpclient:127.0.0.1:14556" \
-  --add-param-file $HOME/thesis_ws/lidar_rangefinder.parm \
-  --add-param-file $HOME/thesis_ws/flow_ekf.parm \
-  --add-param-file $HOME/thesis_ws/gnss_denied.parm \
-  --add-param-file $HOME/thesis_ws/gnss_denied_nomag.parm \
-  --add-param-file $HOME/thesis_ws/sim_noise.parm \
+  --add-param-file $HOME/thesis_ws/params/lidar_rangefinder.parm \
+  --add-param-file $HOME/thesis_ws/params/flow_ekf.parm \
+  --add-param-file $HOME/thesis_ws/params/gnss_denied.parm \
+  --add-param-file $HOME/thesis_ws/params/gnss_denied_nomag.parm \
+  --add-param-file $HOME/thesis_ws/params/sim_noise.parm \
   --no-rebuild
 ```
 
@@ -1410,8 +1410,8 @@ For continuous flight (bypasses GUIDED timeout):
 
 ```bash
 source ~/venv-ardupilot/bin/activate
-python3 ~/thesis_ws/fly_forward.py        # 0.5 m/s forward
-python3 ~/thesis_ws/fly_forward.py 1.0   # 1.0 m/s forward
+python3 ~/thesis_ws/scripts/fly_forward.py        # 0.5 m/s forward
+python3 ~/thesis_ws/scripts/fly_forward.py 1.0   # 1.0 m/s forward
 # Ctrl+C sends zero velocity and stops
 ```
 
@@ -1454,8 +1454,8 @@ Run after the bridge (Terminal 3) is up.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-python3 ~/thesis_ws/ground_truth_pub.py iris_textured
-# For degraded world: python3 ~/thesis_ws/ground_truth_pub.py iris_runway
+python3 ~/thesis_ws/bridges/ground_truth_pub.py iris_textured
+# For degraded world: python3 ~/thesis_ws/bridges/ground_truth_pub.py iris_runway
 ```
 
 Verify:
@@ -1475,7 +1475,7 @@ for gyro decoupling. Run after SITL (Terminal 2) is up and streaming on
 ```bash
 source /opt/ros/jazzy/setup.bash
 source ~/venv-ardupilot/bin/activate
-python3 ~/thesis_ws/attitude_bridge.py --ros-args -p use_sim_time:=true
+python3 ~/thesis_ws/bridges/attitude_bridge.py --ros-args -p use_sim_time:=true
 ```
 
 Verify:
@@ -1494,7 +1494,7 @@ SITL (Terminal 2) is up and streaming on `14552`, and after the ROS2 Bridge
 ```bash
 source /opt/ros/jazzy/setup.bash
 source ~/venv-ardupilot/bin/activate
-python3 ~/thesis_ws/lidar_bridge.py --ros-args -p use_sim_time:=true
+python3 ~/thesis_ws/bridges/lidar_bridge.py --ros-args -p use_sim_time:=true
 ```
 
 Verify: MAVProxy console should show `RNGFND1: healthy` (or similar) once
@@ -1516,7 +1516,7 @@ Terminal 8 should be up too (not required for it to start, but
 ```bash
 source /opt/ros/jazzy/setup.bash
 source ~/venv-ardupilot/bin/activate
-python3 ~/thesis_ws/flow_bridge.py --ros-args -p use_sim_time:=true
+python3 ~/thesis_ws/bridges/flow_bridge.py --ros-args -p use_sim_time:=true
 ```
 
 Verify: see "Downward Optical Flow — EKF3 Fusion (Stage A)" below for the
@@ -1534,7 +1534,7 @@ SITL (Terminal 2) is up and streaming on `14554`.
 ```bash
 source /opt/ros/jazzy/setup.bash
 source ~/venv-ardupilot/bin/activate
-python3 ~/thesis_ws/ekf_bridge.py --ros-args -p use_sim_time:=true
+python3 ~/thesis_ws/bridges/ekf_bridge.py --ros-args -p use_sim_time:=true
 ```
 
 Verify:
@@ -1553,7 +1553,7 @@ ROS2 as `/imu/data_raw` (`sensor_msgs/Imu`, FLU — see "IMU Bridge" above) and
 ```bash
 source /opt/ros/jazzy/setup.bash
 source ~/venv-ardupilot/bin/activate
-python3 ~/thesis_ws/imu_bridge.py --ros-args -p use_sim_time:=true
+python3 ~/thesis_ws/bridges/imu_bridge.py --ros-args -p use_sim_time:=true
 ```
 
 Verify:
@@ -1566,7 +1566,7 @@ ros2 topic echo /imu/data_raw --once  # confirm linear_acceleration.z ~= +9.8 at
 
 ```bash
 cd ~/thesis_ws
-./record_trial.sh test_001 --world iris_textured --velocity 0.5 --altitude 2.0 --notes "first clean trial"
+./scripts/record_trial.sh test_001 --world iris_textured --velocity 0.5 --altitude 2.0 --notes "first clean trial"
 # Ctrl+C to stop recording; script then copies the ArduPilot .BIN log automatically.
 
 # Inspect the result:
@@ -1574,7 +1574,7 @@ ros2 bag info ~/thesis_data/trials/test_001/bag/
 cat ~/thesis_data/trials/test_001/metadata.yaml
 
 # Evaluate the EKF estimate against ground truth (see "EKF State Estimate — Stage B"):
-./evaluate_trial.sh test_001
+./scripts/evaluate_trial.sh test_001
 ```
 
 ## Build Commands
@@ -1637,7 +1637,7 @@ Gazebo World (iris_textured.sdf / iris_runway.sdf)
 ### record_trial.sh interface
 
 ```bash
-./record_trial.sh <trial_name> [OPTIONS]
+./scripts/record_trial.sh <trial_name> [OPTIONS]
 
 Options:
   --world NAME              Gazebo world name (default: iris_textured)
@@ -1910,3 +1910,15 @@ Two independent experimental axes for estimator evaluation:
   before closing the terminal. Paste into claude.ai Project for planning sessions.
   
   A trial is: drone takes off from origin in a specified world, flies forward at a specified velocity for a specified duration, lands. We record ground truth pose, all sensor outputs, and ArduPilot EKF state throughout. Outputs: one self-contained directory per trial.
+
+## Repository Layout (reorganised 2026-11-29)
+
+*(Appended at the end so that no line cited elsewhere as `CLAUDE.md:<line>` moves.)*
+
+The root was tidied for publication. Bridges now live in `bridges/`, every `.parm` file in `params/`, and the harness
+(`run_trial.sh`, `run_resumable_batch.sh`, `start_sim.sh`, `fly_trial.py`, ...) in `scripts/`. The early analysis
+scripts are in `scripts/analysis/`, the venv requirements in `requirements/`, and `param_audit_migration_2026-07-22.txt`
+in `docs/`. `METHODOLOGY.md`, `FGO_DESIGN.md`, `PROGRESS.md` and this file stay at the root because they are cited by
+path and line. Code references were rewritten line-preservingly. **Frozen records are not rewritten:** `batches/*.conf`,
+`eval/results*/`, handovers, METHODOLOGY and the writing pack still name the old root paths (e.g. `~/thesis_ws/flow_ekf.parm`
+is now `~/thesis_ws/params/flow_ekf.parm`). The pre-reorganisation tree is tagged `thesis-final`. See `README.md`.

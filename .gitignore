@@ -49,3 +49,6 @@ src/forward_camera/cpp/libheading.so
 src/forward_camera/cpp/libheading.so
 src/forward_camera/cpp/heading_test_x86
 src/forward_camera/cpp/aarch64/
+
+# pytest cache
+.pytest_cache/
