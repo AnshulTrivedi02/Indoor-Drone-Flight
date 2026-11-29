@@ -1,0 +1,56 @@
+{
+ "fwdc_tex_r1": {
+  "UKF_live": {
+   "off_yaw_rms_deg": 0.35898307251622863,
+   "off_xtrack_rms_m": 0.08359379571344341,
+   "on_yaw_rms_deg": 0.06949952034836217
+  },
+  "FGO_live": {
+   "off_yaw_rms_deg": 0.3588763424401929,
+   "off_xtrack_rms_m": 0.043986227690970346,
+   "on_yaw_rms_deg": 0.07038457624563131
+  },
+  "FGO_batch_hindsight": {
+   "off_yaw_rms_deg": 0.06599699100379293,
+   "off_xtrack_rms_m": 0.07000479816400422,
+   "on_yaw_rms_deg": 0.05559672883946906
+  }
+ },
+ "fwdc_tex_r2": {
+  "UKF_live": {
+   "off_yaw_rms_deg": 0.32187101016983655,
+   "off_xtrack_rms_m": 0.231344854420826,
+   "on_yaw_rms_deg": 0.06519970689127168
+  },
+  "FGO_live": {
+   "off_yaw_rms_deg": 0.3245910882006401,
+   "off_xtrack_rms_m": 0.32831164280157643,
+   "on_yaw_rms_deg": 0.06309426713907335
+  },
+  "FGO_batch_hindsight": {
+   "off_yaw_rms_deg": 0.06345338158079715,
+   "off_xtrack_rms_m": 0.364169187194697,
+   "on_yaw_rms_deg": 0.05424918720080672
+  }
+ },
+ "fwdc_tex_r3": {
+  "UKF_live": {
+   "off_yaw_rms_deg": 0.3487797836801785,
+   "off_xtrack_rms_m": 0.09375425246231034,
+   "on_yaw_rms_deg": 0.06893796635334626
+  },
+  "FGO_live": {
+   "off_yaw_rms_deg": 0.35116479656828103,
+   "off_xtrack_rms_m": 0.029480339628955066,
+   "on_yaw_rms_deg": 0.06680010726634171
+  },
+  "FGO_batch_hindsight": {
+   "off_yaw_rms_deg": 0.06566039182385247,
+   "off_xtrack_rms_m": 0.05410735030214956,
+   "on_yaw_rms_deg": 0.0588659397097241
+  }
+ },
+ "decision": {
+  "hindsight_correction": true
+ }
+}

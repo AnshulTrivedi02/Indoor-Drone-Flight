@@ -1,0 +1,4590 @@
+{
+ "fwdplainc_blank_r2": {
+  "window_s": [
+   30.098,
+   331.669
+  ],
+  "takeoff_s": 28.261,
+  "t_loss_s": 28.942,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -1.1559999999999988,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 1,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": -0.2555908461538454,
+    "cross_m": 0.6997954615384615
+   },
+   "+30s": {
+    "along_m": -8.44502997285068,
+    "cross_m": 12.768546371040724
+   },
+   "+60s": {
+    "along_m": -11.97549203167421,
+    "cross_m": 28.35361742986425
+   },
+   "+120s": {
+    "along_m": 315.46589720361993,
+    "cross_m": -202.2628502171946
+   },
+   "end": {
+    "along_m": -6232.254395384615,
+    "cross_m": -29623.618609923076
+   },
+   "disp_ratio_after_loss": -40.337208760578854
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": -0.2344318461538455,
+    "cross_m": 0.6909024615384616
+   },
+   "+30s": {
+    "along_m": -9.47200197285068,
+    "cross_m": 13.606245371040725
+   },
+   "+60s": {
+    "along_m": -93.06543803167422,
+    "cross_m": 111.18066642986426
+   },
+   "+120s": {
+    "along_m": -1100.21702279638,
+    "cross_m": 945.2425657828055
+   },
+   "end": {
+    "along_m": -34940.44097738462,
+    "cross_m": 14904.061306076923
+   },
+   "disp_ratio_after_loss": -230.75246246983414
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": -0.20991684615384543,
+    "cross_m": 0.5121634615384616
+   },
+   "+30s": {
+    "along_m": -8.15965497285068,
+    "cross_m": 10.718272371040724
+   },
+   "+60s": {
+    "along_m": -10.354497031674214,
+    "cross_m": 17.952981429864252
+   },
+   "+120s": {
+    "along_m": 313.3202392036199,
+    "cross_m": -317.6763552171946
+   },
+   "end": {
+    "along_m": -19013.916488384617,
+    "cross_m": 23290.050150076924
+   },
+   "disp_ratio_after_loss": -125.11523621671118
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": -0.2219318461538453,
+    "cross_m": 0.49402346153846155
+   },
+   "+30s": {
+    "along_m": -9.14863197285068,
+    "cross_m": 11.284768371040725
+   },
+   "+60s": {
+    "along_m": -90.20097303167421,
+    "cross_m": 93.60467842986426
+   },
+   "+120s": {
+    "along_m": -1068.8257677963802,
+    "cross_m": 1017.8883837828055
+   },
+   "end": {
+    "along_m": -13102.095237384616,
+    "cross_m": 22056.480550076925
+   },
+   "disp_ratio_after_loss": -85.90339188173166
+  },
+  "EKF3_OF_records_airborne": 5,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.70689655172413,
+    "changes_after_loss_s": [
+     5.06
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -24.04,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -24.04,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -22.79,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -22.79,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -19.55,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -19.54,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -18.1,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    -18.09,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    4.98,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    4.98,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    315.44,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    315.44,
+    "EKF3 IMU0 fusing optical flow"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -0.04,
+   "duration_in_cruise_s": 301.8,
+   "valid_until_cruise_end": false
+  }
+ },
+ "fwdc_trans_r3": {
+  "window_s": [
+   30.23,
+   332.441
+  ],
+  "takeoff_s": 28.399,
+  "t_loss_s": 191.302,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.072,
+  "valid_frames_in_cruise": 4817,
+  "valid_frames_airborne": 4858,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": -1.333415599999995,
+    "cross_m": 1.5078886000000002
+   },
+   "+30s": {
+    "along_m": -23.05802466666664,
+    "cross_m": 19.95104946666667
+   },
+   "+60s": {
+    "along_m": -103.71620901176469,
+    "cross_m": 84.58827560000002
+   },
+   "+120s": {
+    "along_m": -171.18988076666665,
+    "cross_m": 234.07073265555553
+   },
+   "end": {
+    "along_m": -693.2119406,
+    "cross_m": 921.1824336000001
+   },
+   "disp_ratio_after_loss": -8.82748613934362
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": -1.321326599999992,
+    "cross_m": 1.6789635999999994
+   },
+   "+30s": {
+    "along_m": -24.70444366666665,
+    "cross_m": 20.50537346666667
+   },
+   "+60s": {
+    "along_m": -186.7528210117647,
+    "cross_m": 134.7612476
+   },
+   "+120s": {
+    "along_m": -1595.6450907666667,
+    "cross_m": 858.0335276555556
+   },
+   "end": {
+    "along_m": -2745.7349596000004,
+    "cross_m": 1509.9657106000002
+   },
+   "disp_ratio_after_loss": -37.92557337432023
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": -1.1015275999999972,
+    "cross_m": 1.1272686
+   },
+   "+30s": {
+    "along_m": -20.203010666666643,
+    "cross_m": 20.25272046666667
+   },
+   "+60s": {
+    "along_m": -91.1829920117647,
+    "cross_m": 85.22743260000001
+   },
+   "+120s": {
+    "along_m": -94.48833976666666,
+    "cross_m": 220.85748365555554
+   },
+   "end": {
+    "along_m": -839.9783986000001,
+    "cross_m": 764.0880006
+   },
+   "disp_ratio_after_loss": -10.908156201759388
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": -1.10328659999999,
+    "cross_m": 1.1343576
+   },
+   "+30s": {
+    "along_m": -20.932059666666646,
+    "cross_m": 21.54330546666667
+   },
+   "+60s": {
+    "along_m": -156.36259301176472,
+    "cross_m": 153.30902759999998
+   },
+   "+120s": {
+    "along_m": -1192.7655397666667,
+    "cross_m": 1195.9224776555557
+   },
+   "end": {
+    "along_m": -1994.7233076,
+    "cross_m": 2042.8799736
+   },
+   "disp_ratio_after_loss": -27.278675696638253
+  },
+  "EKF3_OF_records_airborne": 4861,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.6378454996456413,
+    "changes_after_loss_s": [
+     0.93
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.52728561304039,
+    "changes_after_loss_s": [
+     4.93
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.6378454996456413,
+    "changes_after_loss_s": [
+     0.93
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -186.17,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -186.17,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -184.93,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -184.92,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -182.91,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -182.91,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -180.51,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    -180.51,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    4.91,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    4.91,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    152.31,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    152.31,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 0.93,
+   "duration_in_cruise_s": 140.2,
+   "valid_until_cruise_end": false
+  }
+ },
+ "dsn_blank_r1": {
+  "window_s": [
+   30.409,
+   331.031
+  ],
+  "takeoff_s": 28.564,
+  "t_loss_s": 29.239,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -1.1699999999999982,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 2,
+  "ukf": {
+   "+10s": {
+    "along_m": -0.7454596470588268,
+    "cross_m": 0.7791345882352941
+   },
+   "+30s": {
+    "along_m": -13.492007529411767,
+    "cross_m": 13.876242058823529
+   },
+   "+60s": {
+    "along_m": -38.80830182352941,
+    "cross_m": 40.89840023529412
+   },
+   "+120s": {
+    "along_m": 186.2337126470588,
+    "cross_m": -122.09116288235295
+   },
+   "end": {
+    "along_m": -22185.47369158824,
+    "cross_m": 29049.921313352945
+   },
+   "disp_ratio_after_loss": -146.6203286249991
+  },
+  "fgo": {
+   "+10s": {
+    "along_m": -0.6960086470588269,
+    "cross_m": 0.7586875882352941
+   },
+   "+30s": {
+    "along_m": -14.361908529411766,
+    "cross_m": 14.502077058823529
+   },
+   "+60s": {
+    "along_m": -118.3047568235294,
+    "cross_m": 115.78861523529412
+   },
+   "+120s": {
+    "along_m": -1050.2102663529413,
+    "cross_m": 882.1677661176471
+   },
+   "end": {
+    "along_m": -20048.902923588237,
+    "cross_m": 10324.443939352941
+   },
+   "disp_ratio_after_loss": -132.40376136629266
+  },
+  "EKF3_OF_records_airborne": 2,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.7358616101131,
+    "changes_after_loss_s": [
+     4.97
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -24.12,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -24.12,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -22.88,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -22.87,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -21.79,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -21.79,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -18.47,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -18.43,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    4.96,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    4.97,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    317.17,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    317.17,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -0.13,
+   "duration_in_cruise_s": 300.9,
+   "valid_until_cruise_end": false
+  }
+ },
+ "p1c_fwdplainc_blank": {
+  "window_s": [
+   30.003,
+   331.571
+  ],
+  "takeoff_s": 28.184,
+  "t_loss_s": 28.909,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -1.0940000000000012,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 4,
+  "ukf": {
+   "+10s": {
+    "along_m": -0.9343506874999998,
+    "cross_m": 1.4247758125
+   },
+   "+30s": {
+    "along_m": -15.370453216911766,
+    "cross_m": 20.009528988970587
+   },
+   "+60s": {
+    "along_m": -44.78844393749999,
+    "cross_m": 62.58381562499999
+   },
+   "+120s": {
+    "along_m": 184.9662574889706,
+    "cross_m": 24.459483400735294
+   },
+   "end": {
+    "along_m": -17706.663814687498,
+    "cross_m": 33410.3057298125
+   },
+   "disp_ratio_after_loss": -116.45361909444156
+  },
+  "fgo": {
+   "+10s": {
+    "along_m": -0.8804686875000001,
+    "cross_m": 1.3790458125
+   },
+   "+30s": {
+    "along_m": -16.176215216911768,
+    "cross_m": 20.60055198897059
+   },
+   "+60s": {
+    "along_m": -124.6047329375,
+    "cross_m": 143.441707625
+   },
+   "+120s": {
+    "along_m": -1243.4722255110296,
+    "cross_m": 1089.8794624007353
+   },
+   "end": {
+    "along_m": -23136.0646196875,
+    "cross_m": 9689.1933968125
+   },
+   "disp_ratio_after_loss": -152.4684652978555
+  },
+  "EKF3_OF_records_airborne": 7,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.70646766169155,
+    "changes_after_loss_s": [
+     4.99
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -23.7,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -23.7,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -22.39,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -22.39,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -19.16,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -19.16,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -17.66,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -17.66,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    4.98,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    4.99,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    315.04,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    315.04,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -0.11,
+   "duration_in_cruise_s": 301.7,
+   "valid_until_cruise_end": false
+  }
+ },
+ "fwdplainc_trans_r1": {
+  "window_s": [
+   29.881,
+   331.685
+  ],
+  "takeoff_s": 28.037,
+  "t_loss_s": 190.939,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.058,
+  "valid_frames_in_cruise": 4817,
+  "valid_frames_airborne": 4873,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": -1.7290599727272848,
+    "cross_m": 2.2838752545454546
+   },
+   "+30s": {
+    "along_m": -27.16694677272727,
+    "cross_m": 17.827654554545457
+   },
+   "+60s": {
+    "along_m": -120.85268272727272,
+    "cross_m": 66.35288927272725
+   },
+   "+120s": {
+    "along_m": -210.84044387272726,
+    "cross_m": 233.6567831878788
+   },
+   "end": {
+    "along_m": -961.2786852727273,
+    "cross_m": 553.8582814545454
+   },
+   "disp_ratio_after_loss": -12.666013360144781
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": -1.5360859727272924,
+    "cross_m": 2.1442722545454553
+   },
+   "+30s": {
+    "along_m": -27.05235577272728,
+    "cross_m": 19.062396554545455
+   },
+   "+60s": {
+    "along_m": -202.40599572727274,
+    "cross_m": 111.82817727272726
+   },
+   "+120s": {
+    "along_m": -1442.8789698727273,
+    "cross_m": 487.82547618787885
+   },
+   "end": {
+    "along_m": -2629.2374692727276,
+    "cross_m": 715.5983534545453
+   },
+   "disp_ratio_after_loss": -36.3785406173655
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": -1.1058219727272842,
+    "cross_m": 1.1249442545454544
+   },
+   "+30s": {
+    "along_m": -20.623840772727277,
+    "cross_m": 20.527972554545457
+   },
+   "+60s": {
+    "along_m": -92.43498072727272,
+    "cross_m": 92.37385927272726
+   },
+   "+120s": {
+    "along_m": -91.63312087272726,
+    "cross_m": 315.0520381878788
+   },
+   "end": {
+    "along_m": -885.6826302727274,
+    "cross_m": 417.22016145454546
+   },
+   "disp_ratio_after_loss": -11.591302442871987
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": -1.1114139727272914,
+    "cross_m": 1.116045254545455
+   },
+   "+30s": {
+    "along_m": -21.42763377272729,
+    "cross_m": 21.125280554545455
+   },
+   "+60s": {
+    "along_m": -160.29606472727275,
+    "cross_m": 155.09272527272728
+   },
+   "+120s": {
+    "along_m": -1355.6759108727272,
+    "cross_m": 1348.4276171878787
+   },
+   "end": {
+    "along_m": -2180.972663272727,
+    "cross_m": 2143.215165454545
+   },
+   "disp_ratio_after_loss": -30.00578636666589
+  },
+  "EKF3_OF_records_airborne": 4873,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7107320540156361,
+    "changes_after_loss_s": [
+     1.04
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.44633972992182,
+    "changes_after_loss_s": [
+     5.04
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7107320540156361,
+    "changes_after_loss_s": [
+     1.04
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -185.95,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -185.95,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -184.71,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -184.71,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -181.76,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -181.75,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -180.16,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -180.1,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    4.95,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    4.95,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    152.72,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    152.72,
+    "EKF3 IMU0 fusing optical flow"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.04,
+   "duration_in_cruise_s": 139.7,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.05122013389275537,
+    "cross_m": 0.12788800000000045
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "fwdc_blank_r3": {
+  "window_s": [
+   29.834,
+   332.063
+  ],
+  "takeoff_s": 28.036,
+  "t_loss_s": 28.711,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -1.123000000000001,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 1,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": -0.2869697499999999,
+    "cross_m": 0.6607589999999999
+   },
+   "+30s": {
+    "along_m": -9.004721514705881,
+    "cross_m": 12.507730235294117
+   },
+   "+60s": {
+    "along_m": -20.989606638888887,
+    "cross_m": 34.21042961111111
+   },
+   "+120s": {
+    "along_m": 283.9137147794118,
+    "cross_m": -160.8625927647059
+   },
+   "end": {
+    "along_m": -13607.65276975,
+    "cross_m": 28751.382727
+   },
+   "disp_ratio_after_loss": -89.06835489041343
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": -0.25838675000000055,
+    "cross_m": 0.6578609999999999
+   },
+   "+30s": {
+    "along_m": -10.061475514705881,
+    "cross_m": 13.306808235294117
+   },
+   "+60s": {
+    "along_m": -98.02398963888889,
+    "cross_m": 110.98925561111112
+   },
+   "+120s": {
+    "along_m": -1131.3634502205882,
+    "cross_m": 962.5247442352942
+   },
+   "end": {
+    "along_m": -29596.744636749998,
+    "cross_m": 9040.544136999999
+   },
+   "disp_ratio_after_loss": -194.89933287169805
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": -0.24713175000000032,
+    "cross_m": 0.455774
+   },
+   "+30s": {
+    "along_m": -8.895689514705882,
+    "cross_m": 10.838847235294116
+   },
+   "+60s": {
+    "along_m": -20.37352063888889,
+    "cross_m": 9.94794661111111
+   },
+   "+120s": {
+    "along_m": 238.0235277794118,
+    "cross_m": -330.1686977647059
+   },
+   "end": {
+    "along_m": -13605.87986175,
+    "cross_m": -24736.279761
+   },
+   "disp_ratio_after_loss": -89.05662010340541
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": -0.20700075000000062,
+    "cross_m": 0.475525
+   },
+   "+30s": {
+    "along_m": -9.393851514705881,
+    "cross_m": 11.792983235294118
+   },
+   "+60s": {
+    "along_m": -98.32033263888889,
+    "cross_m": 86.7911336111111
+   },
+   "+120s": {
+    "along_m": -1113.2732802205883,
+    "cross_m": 914.176282235294
+   },
+   "end": {
+    "along_m": -16387.606201749997,
+    "cross_m": 14907.836188999998
+   },
+   "disp_ratio_after_loss": -107.46872389812428
+  },
+  "EKF3_OF_records_airborne": 2,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.6763732627399,
+    "changes_after_loss_s": [
+     5.12
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -23.67,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -23.67,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -22.43,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -22.42,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -21.34,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -21.34,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -18.0,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -17.99,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    5.02,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    5.02,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    315.47,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    315.47,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -0.08,
+   "duration_in_cruise_s": 302.4,
+   "valid_until_cruise_end": false
+  }
+ },
+ "dsn_blank_r2": {
+  "window_s": [
+   30.245,
+   333.058
+  ],
+  "takeoff_s": 28.409,
+  "t_loss_s": 29.107,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -1.1380000000000017,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 3,
+  "ukf": {
+   "+10s": {
+    "along_m": -0.2774572352941185,
+    "cross_m": 1.3181444117647059
+   },
+   "+30s": {
+    "along_m": -8.262667705882354,
+    "cross_m": 19.140759529411763
+   },
+   "+60s": {
+    "along_m": -5.609425823529413,
+    "cross_m": 44.62960135294118
+   },
+   "+120s": {
+    "along_m": 448.6498073529412,
+    "cross_m": -37.483000352941175
+   },
+   "end": {
+    "along_m": -12601.035289823529,
+    "cross_m": 30828.073702117646
+   },
+   "disp_ratio_after_loss": -82.23992107332445
+  },
+  "fgo": {
+   "+10s": {
+    "along_m": -0.26218223529411766,
+    "cross_m": 1.309804411764706
+   },
+   "+30s": {
+    "along_m": -9.460739705882354,
+    "cross_m": 20.074950529411765
+   },
+   "+60s": {
+    "along_m": -90.39963982352941,
+    "cross_m": 140.96174135294117
+   },
+   "+120s": {
+    "along_m": -1148.883667647059,
+    "cross_m": 1129.6693586470587
+   },
+   "end": {
+    "along_m": -35872.60809082353,
+    "cross_m": -2552.5554968823526
+   },
+   "disp_ratio_after_loss": -235.96728066351352
+  },
+  "EKF3_OF_records_airborne": 5,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.71202113606341,
+    "changes_after_loss_s": [
+     5.04
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -24.16,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -24.16,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -22.91,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -22.91,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -21.83,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -21.82,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -18.49,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    -18.49,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    5.02,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    5.03,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    316.05,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    316.05,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -0.06,
+   "duration_in_cruise_s": 303.0,
+   "valid_until_cruise_end": false
+  }
+ },
+ "fwdplainc_trans_r2": {
+  "window_s": [
+   29.951,
+   331.586
+  ],
+  "takeoff_s": 28.126,
+  "t_loss_s": 191.038,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.08700000000002,
+  "valid_frames_in_cruise": 4818,
+  "valid_frames_airborne": 4859,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": -1.0806187499999993,
+    "cross_m": 0.6149278124999997
+   },
+   "+30s": {
+    "along_m": -18.04775397222221,
+    "cross_m": 21.186246145833334
+   },
+   "+60s": {
+    "along_m": -80.56102698529412,
+    "cross_m": 99.5137612242647
+   },
+   "+120s": {
+    "along_m": -128.67156480882352,
+    "cross_m": 227.4923402242647
+   },
+   "end": {
+    "along_m": -502.30059975,
+    "cross_m": 946.3723678125
+   },
+   "disp_ratio_after_loss": -6.151385691975772
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": -1.059256750000003,
+    "cross_m": 0.9232668124999999
+   },
+   "+30s": {
+    "along_m": -20.367864972222222,
+    "cross_m": 21.888608145833334
+   },
+   "+60s": {
+    "along_m": -154.42203598529414,
+    "cross_m": 164.24678922426472
+   },
+   "+120s": {
+    "along_m": -1356.4988908088237,
+    "cross_m": 1207.0311222242644
+   },
+   "end": {
+    "along_m": -2654.2052887500004,
+    "cross_m": 1883.5244788124999
+   },
+   "disp_ratio_after_loss": -36.78861847861685
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": -1.058866750000007,
+    "cross_m": 0.2724308124999999
+   },
+   "+30s": {
+    "along_m": -21.41179697222222,
+    "cross_m": 19.790561145833337
+   },
+   "+60s": {
+    "along_m": -97.29489698529413,
+    "cross_m": 88.8808072242647
+   },
+   "+120s": {
+    "along_m": -187.20300280882356,
+    "cross_m": 171.9379512242647
+   },
+   "end": {
+    "along_m": -279.79012575,
+    "cross_m": 952.2821518125
+   },
+   "disp_ratio_after_loss": -2.9834455762953764
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": -1.1125047499999994,
+    "cross_m": 0.2596738125000002
+   },
+   "+30s": {
+    "along_m": -22.52154697222221,
+    "cross_m": 20.029685145833334
+   },
+   "+60s": {
+    "along_m": -166.6242289852941,
+    "cross_m": 156.65861522426474
+   },
+   "+120s": {
+    "along_m": -1554.3263228088238,
+    "cross_m": 1445.1498262242644
+   },
+   "end": {
+    "along_m": -2406.20181175,
+    "cross_m": 2292.2426288125002
+   },
+   "disp_ratio_after_loss": -33.257727777190716
+  },
+  "EKF3_OF_records_airborne": 4859,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7112375533428165,
+    "changes_after_loss_s": [
+     1.01
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.44381223328593,
+    "changes_after_loss_s": [
+     5.01
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7112375533428165,
+    "changes_after_loss_s": [
+     1.01
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -185.98,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -185.98,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -184.65,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -184.65,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -182.74,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -182.74,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -180.09,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -180.08,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    4.97,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    4.98,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    154.36,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    154.36,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.01,
+   "duration_in_cruise_s": 139.6,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.040368178650368236,
+    "cross_m": 0.11103699999999961
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "fwdplainc_blank_r3": {
+  "window_s": [
+   30.247,
+   332.081
+  ],
+  "takeoff_s": 28.415,
+  "t_loss_s": 29.107,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -1.1400000000000006,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 3,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": -0.40847950000000033,
+    "cross_m": 0.8928195625
+   },
+   "+30s": {
+    "along_m": -10.34988255882353,
+    "cross_m": 15.159939738970587
+   },
+   "+60s": {
+    "along_m": -31.436172088235292,
+    "cross_m": 50.102659974264704
+   },
+   "+120s": {
+    "along_m": 239.92888067647056,
+    "cross_m": -41.31885461397059
+   },
+   "end": {
+    "along_m": -11139.4404275,
+    "cross_m": 37758.7677285625
+   },
+   "disp_ratio_after_loss": -72.82334302945176
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": -0.37629350000000006,
+    "cross_m": 0.8795305625000001
+   },
+   "+30s": {
+    "along_m": -11.290576558823531,
+    "cross_m": 15.743542738970588
+   },
+   "+60s": {
+    "along_m": -104.29955508823528,
+    "cross_m": 123.1116229742647
+   },
+   "+120s": {
+    "along_m": -1050.4809353235296,
+    "cross_m": 948.8554073860294
+   },
+   "end": {
+    "along_m": -24032.4587025,
+    "cross_m": 32774.43620356251
+   },
+   "disp_ratio_after_loss": -158.2680040063701
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": -0.3633685,
+    "cross_m": 0.9870845625
+   },
+   "+30s": {
+    "along_m": -10.171173558823531,
+    "cross_m": 16.036561738970587
+   },
+   "+60s": {
+    "along_m": -30.09082008823529,
+    "cross_m": 48.578653974264704
+   },
+   "+120s": {
+    "along_m": 222.59205467647058,
+    "cross_m": -81.33704361397058
+   },
+   "end": {
+    "along_m": -15001.477522500001,
+    "cross_m": 23446.3064505625
+   },
+   "disp_ratio_after_loss": -98.41785032200872
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": -0.3742004999999997,
+    "cross_m": 0.9745605625
+   },
+   "+30s": {
+    "along_m": -11.13028055882353,
+    "cross_m": 16.853590738970585
+   },
+   "+60s": {
+    "along_m": -101.5854940882353,
+    "cross_m": 119.9965139742647
+   },
+   "+120s": {
+    "along_m": -1216.7465603235294,
+    "cross_m": 1131.1988433860292
+   },
+   "end": {
+    "along_m": -14714.616873500001,
+    "cross_m": 24290.0239765625
+   },
+   "disp_ratio_after_loss": -96.51676631059837
+  },
+  "EKF3_OF_records_airborne": 4,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.67461895294898,
+    "changes_after_loss_s": [
+     5.14
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -24.15,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -24.15,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -22.91,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -22.91,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -21.81,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -21.81,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -18.47,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -18.46,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    5.04,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    5.05,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    315.69,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    315.69,
+    "EKF3 IMU0 fusing optical flow"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -0.06,
+   "duration_in_cruise_s": 302.0,
+   "valid_until_cruise_end": false
+  }
+ },
+ "dsn_trans_r1": {
+  "window_s": [
+   30.002,
+   332.495
+  ],
+  "takeoff_s": 28.149,
+  "t_loss_s": 191.071,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.069,
+  "valid_frames_in_cruise": 4817,
+  "valid_frames_airborne": 4874,
+  "ukf": {
+   "+10s": {
+    "along_m": -1.7787639999999953,
+    "cross_m": 2.3463129411764694
+   },
+   "+30s": {
+    "along_m": -27.496977411764703,
+    "cross_m": 17.70178341176471
+   },
+   "+60s": {
+    "along_m": -121.8090332117647,
+    "cross_m": 64.5897056
+   },
+   "+120s": {
+    "along_m": -214.98827347058824,
+    "cross_m": 241.44904594117648
+   },
+   "end": {
+    "along_m": -963.4946644117647,
+    "cross_m": 660.336767
+   },
+   "disp_ratio_after_loss": -12.632114803198233
+  },
+  "fgo": {
+   "+10s": {
+    "along_m": -1.5221179999999919,
+    "cross_m": 2.10897594117647
+   },
+   "+30s": {
+    "along_m": -26.891315411764708,
+    "cross_m": 19.307804411764707
+   },
+   "+60s": {
+    "along_m": -201.3805112117647,
+    "cross_m": 114.6177626
+   },
+   "+120s": {
+    "along_m": -1458.4629144705884,
+    "cross_m": 560.6239939411765
+   },
+   "end": {
+    "along_m": -2739.8051424117643,
+    "cross_m": 824.360176
+   },
+   "disp_ratio_after_loss": -37.76444740101666
+  },
+  "EKF3_OF_records_airborne": 4878,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7072135785007072,
+    "changes_after_loss_s": [
+     1.03
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.46393210749646,
+    "changes_after_loss_s": [
+     5.03
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7072135785007072,
+    "changes_after_loss_s": [
+     1.03
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -186.06,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -186.06,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -184.82,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -184.82,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -182.55,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -182.55,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -180.4,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    -180.39,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    5.0,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    5.01,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    153.49,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    153.49,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.03,
+   "duration_in_cruise_s": 140.4,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.05228740951962152,
+    "cross_m": 0.12548100000000062
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "dsn_trans_r3": {
+  "window_s": [
+   30.009,
+   331.816
+  ],
+  "takeoff_s": 28.177,
+  "t_loss_s": 191.071,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.062,
+  "valid_frames_in_cruise": 4817,
+  "valid_frames_airborne": 4873,
+  "ukf": {
+   "+10s": {
+    "along_m": -1.7654225882352819,
+    "cross_m": 2.332391352941176
+   },
+   "+30s": {
+    "along_m": -27.468813823529402,
+    "cross_m": 17.741594294117643
+   },
+   "+60s": {
+    "along_m": -121.78020770588235,
+    "cross_m": 65.48452211764705
+   },
+   "+120s": {
+    "along_m": -212.12086123529411,
+    "cross_m": 244.84021664705884
+   },
+   "end": {
+    "along_m": -901.272349,
+    "cross_m": 754.9098
+   },
+   "disp_ratio_after_loss": -11.81321927204266
+  },
+  "fgo": {
+   "+10s": {
+    "along_m": -1.5466835882352825,
+    "cross_m": 2.155713352941177
+   },
+   "+30s": {
+    "along_m": -27.150857823529407,
+    "cross_m": 19.151864294117647
+   },
+   "+60s": {
+    "along_m": -202.85504870588233,
+    "cross_m": 112.24198711764706
+   },
+   "+120s": {
+    "along_m": -1577.910008235294,
+    "cross_m": 552.1844936470588
+   },
+   "end": {
+    "along_m": -2570.312054,
+    "cross_m": 838.6494829999999
+   },
+   "disp_ratio_after_loss": -35.54164247024554
+  },
+  "EKF3_OF_records_airborne": 4876,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7107320540156361,
+    "changes_after_loss_s": [
+     1.04
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.44633972992182,
+    "changes_after_loss_s": [
+     5.04
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7107320540156361,
+    "changes_after_loss_s": [
+     1.04
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -186.06,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -186.06,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -184.81,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -184.81,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -181.11,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -181.1,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -179.98,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -179.98,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    5.0,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    5.0,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    153.75,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    153.75,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.04,
+   "duration_in_cruise_s": 139.7,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.04718574561674416,
+    "cross_m": 0.12502000000000013
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "fwdc_trans_r2": {
+  "window_s": [
+   30.082,
+   332.164
+  ],
+  "takeoff_s": 28.25,
+  "t_loss_s": 191.17,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.088,
+  "valid_frames_in_cruise": 4818,
+  "valid_frames_airborne": 4874,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": -2.304152812499993,
+    "cross_m": 2.9484167500000016
+   },
+   "+30s": {
+    "along_m": -30.965619577205857,
+    "cross_m": 14.956841397058824
+   },
+   "+60s": {
+    "along_m": -134.32584140073527,
+    "cross_m": 45.02027298529412
+   },
+   "+120s": {
+    "along_m": -273.5626172242647,
+    "cross_m": 222.96343545588238
+   },
+   "end": {
+    "along_m": -1072.4110458125,
+    "cross_m": 215.28013175
+   },
+   "disp_ratio_after_loss": -14.219630007654876
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": -1.5373748124999906,
+    "cross_m": 2.14243175
+   },
+   "+30s": {
+    "along_m": -27.116741577205858,
+    "cross_m": 19.23472639705882
+   },
+   "+60s": {
+    "along_m": -202.80537940073532,
+    "cross_m": 112.79246498529412
+   },
+   "+120s": {
+    "along_m": -1450.5938132242645,
+    "cross_m": 525.6555414558824
+   },
+   "end": {
+    "along_m": -2604.4818718125,
+    "cross_m": 816.10917675
+   },
+   "disp_ratio_after_loss": -35.96273980523805
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": -1.1311808124999914,
+    "cross_m": 1.12528675
+   },
+   "+30s": {
+    "along_m": -20.982940577205852,
+    "cross_m": 20.23146739705882
+   },
+   "+60s": {
+    "along_m": -95.12005840073529,
+    "cross_m": 81.82261798529412
+   },
+   "+120s": {
+    "along_m": -254.2660642242647,
+    "cross_m": -46.73435754411765
+   },
+   "end": {
+    "along_m": -733.3737188125,
+    "cross_m": 468.68953074999996
+   },
+   "disp_ratio_after_loss": -9.408020974091755
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": -1.126432812499985,
+    "cross_m": 1.11922075
+   },
+   "+30s": {
+    "along_m": -21.78499657720586,
+    "cross_m": 20.571326397058822
+   },
+   "+60s": {
+    "along_m": -166.54168740073527,
+    "cross_m": 140.12619798529414
+   },
+   "+120s": {
+    "along_m": -1291.7732032242645,
+    "cross_m": 1077.5493604558824
+   },
+   "end": {
+    "along_m": -2093.2706958125,
+    "cross_m": 1738.6154797499998
+   },
+   "disp_ratio_after_loss": -28.707643930499678
+  },
+  "EKF3_OF_records_airborne": 4875,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7092198581560284,
+    "changes_after_loss_s": [
+     1.01
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.45390070921985,
+    "changes_after_loss_s": [
+     5.01
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7092198581560284,
+    "changes_after_loss_s": [
+     1.01
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -186.28,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -186.28,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -185.04,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -185.04,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -183.19,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -183.19,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -180.61,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    -180.6,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    4.95,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    4.95,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    153.13,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    153.13,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.01,
+   "duration_in_cruise_s": 140.0,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.04490585202486841,
+    "cross_m": 0.12625900000000012
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "p1c_fwdc_trans": {
+  "window_s": [
+   30.017,
+   331.406
+  ],
+  "takeoff_s": 28.148,
+  "t_loss_s": 191.071,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.054,
+  "valid_frames_in_cruise": 4817,
+  "valid_frames_airborne": 4874,
+  "ukf": {
+   "+10s": {
+    "along_m": -1.7371836111111065,
+    "cross_m": 2.2490092777777777
+   },
+   "+30s": {
+    "along_m": -27.262885787581695,
+    "cross_m": 17.90094598366013
+   },
+   "+60s": {
+    "along_m": -120.91069437581699,
+    "cross_m": 67.17925245424836
+   },
+   "+120s": {
+    "along_m": -215.15738831699343,
+    "cross_m": 229.10188798366013
+   },
+   "end": {
+    "along_m": -935.768324611111,
+    "cross_m": 509.8003732777778
+   },
+   "disp_ratio_after_loss": -12.342655872674328
+  },
+  "fgo": {
+   "+10s": {
+    "along_m": -1.5608556111111085,
+    "cross_m": 2.1381262777777765
+   },
+   "+30s": {
+    "along_m": -27.2883187875817,
+    "cross_m": 19.084278983660127
+   },
+   "+60s": {
+    "along_m": -203.53316437581697,
+    "cross_m": 111.69388845424837
+   },
+   "+120s": {
+    "along_m": -1468.7161953169934,
+    "cross_m": 495.6911289836601
+   },
+   "end": {
+    "along_m": -2715.486883611111,
+    "cross_m": 716.2227322777778
+   },
+   "disp_ratio_after_loss": -37.71877906301349
+  },
+  "EKF3_OF_records_airborne": 4875,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7127583749109052,
+    "changes_after_loss_s": [
+     1.05
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.43620812544548,
+    "changes_after_loss_s": [
+     5.05
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7127583749109052,
+    "changes_after_loss_s": [
+     1.05
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -186.05,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -186.05,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -184.78,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -184.78,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -182.76,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -182.76,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -180.24,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    -180.23,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    4.99,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    5.0,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    153.15,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    153.15,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.05,
+   "duration_in_cruise_s": 139.3,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.06347519245078104,
+    "cross_m": 0.1257640000000002
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "p1c_fwdplainc_trans": {
+  "window_s": [
+   30.46,
+   332.495
+  ],
+  "takeoff_s": 28.63,
+  "t_loss_s": 191.533,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.07299999999998,
+  "valid_frames_in_cruise": 4818,
+  "valid_frames_airborne": 4858,
+  "ukf": {
+   "+10s": {
+    "along_m": -1.4141881250000097,
+    "cross_m": 1.7074179999999997
+   },
+   "+30s": {
+    "along_m": -24.147314066176477,
+    "cross_m": 19.481517647058826
+   },
+   "+60s": {
+    "along_m": -108.4435540138889,
+    "cross_m": 80.48110066666668
+   },
+   "+120s": {
+    "along_m": -180.75498971323532,
+    "cross_m": 234.84326129411767
+   },
+   "end": {
+    "along_m": -857.5964871250001,
+    "cross_m": 715.482684
+   },
+   "disp_ratio_after_loss": -11.173957215281833
+  },
+  "fgo": {
+   "+10s": {
+    "along_m": -1.3810031250000065,
+    "cross_m": 1.8230839999999997
+   },
+   "+30s": {
+    "along_m": -25.446165066176462,
+    "cross_m": 20.118331647058824
+   },
+   "+60s": {
+    "along_m": -191.6786080138889,
+    "cross_m": 127.99168666666667
+   },
+   "+120s": {
+    "along_m": -1377.510505713235,
+    "cross_m": 637.1300202941176
+   },
+   "end": {
+    "along_m": -2455.332913125,
+    "cross_m": 902.417297
+   },
+   "disp_ratio_after_loss": -33.854524572347316
+  },
+  "EKF3_OF_records_airborne": 4860,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7097232079488999,
+    "changes_after_loss_s": [
+     1.03
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.4513839602555,
+    "changes_after_loss_s": [
+     5.03
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7097232079488999,
+    "changes_after_loss_s": [
+     1.03
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -186.57,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -186.57,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -185.17,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -185.17,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -182.83,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -182.83,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -180.66,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    -180.65,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    4.96,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    4.96,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    153.06,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    153.06,
+    "EKF3 IMU0 fusing optical flow"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.03,
+   "duration_in_cruise_s": 139.9,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.052760532810580685,
+    "cross_m": 0.12147500000000022
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "fwdplainc_blank_r1": {
+  "window_s": [
+   29.789,
+   330.977
+  ],
+  "takeoff_s": 27.968,
+  "t_loss_s": 28.645,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -1.144000000000002,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 1,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": -0.3497301666666637,
+    "cross_m": 0.6183856666666667
+   },
+   "+30s": {
+    "along_m": -10.19103246078431,
+    "cross_m": 12.545133019607844
+   },
+   "+60s": {
+    "along_m": -34.00125169607843,
+    "cross_m": 42.92586519607843
+   },
+   "+120s": {
+    "along_m": 253.0867549444444,
+    "cross_m": -81.21160244444445
+   },
+   "end": {
+    "along_m": -28277.453666166668,
+    "cross_m": 11181.235208666665
+   },
+   "disp_ratio_after_loss": -186.80354670022587
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": -0.3274771666666627,
+    "cross_m": 0.6113526666666668
+   },
+   "+30s": {
+    "along_m": -11.25263646078431,
+    "cross_m": 13.368783019607843
+   },
+   "+60s": {
+    "along_m": -105.69994269607842,
+    "cross_m": 112.89758519607842
+   },
+   "+120s": {
+    "along_m": -987.8231910555556,
+    "cross_m": 866.6816585555556
+   },
+   "end": {
+    "along_m": -19476.983551166668,
+    "cross_m": 11733.978582666665
+   },
+   "disp_ratio_after_loss": -128.3555860125974
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": -0.30339716666666394,
+    "cross_m": 0.7049116666666667
+   },
+   "+30s": {
+    "along_m": -9.98830146078431,
+    "cross_m": 13.376088019607844
+   },
+   "+60s": {
+    "along_m": -32.45032669607843,
+    "cross_m": 43.30196719607843
+   },
+   "+120s": {
+    "along_m": 217.30063494444443,
+    "cross_m": -171.81931444444442
+   },
+   "end": {
+    "along_m": -4662.861070166667,
+    "cross_m": 33981.13117866667
+   },
+   "disp_ratio_after_loss": -29.968200216537465
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": -0.32595116666666346,
+    "cross_m": 0.7158606666666667
+   },
+   "+30s": {
+    "along_m": -11.10353046078431,
+    "cross_m": 14.323993019607844
+   },
+   "+60s": {
+    "along_m": -102.95038669607843,
+    "cross_m": 110.11934519607843
+   },
+   "+120s": {
+    "along_m": -1177.9235180555556,
+    "cross_m": 1080.5669245555557
+   },
+   "end": {
+    "along_m": -16868.986922166667,
+    "cross_m": 20640.54750566667
+   },
+   "disp_ratio_after_loss": -111.03468355473369
+  },
+  "EKF3_OF_records_airborne": 1,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.70474925273996,
+    "changes_after_loss_s": [
+     5.04
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -23.75,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -23.75,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -22.49,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -22.49,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -21.43,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -21.43,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -17.99,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -17.93,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    4.96,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    4.97,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    317.07,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    317.07,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -0.06,
+   "duration_in_cruise_s": 301.3,
+   "valid_until_cruise_end": false
+  }
+ },
+ "fwdc_trans_r1": {
+  "window_s": [
+   30.379,
+   332.297
+  ],
+  "takeoff_s": 28.531,
+  "t_loss_s": 191.467,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.08800000000002,
+  "valid_frames_in_cruise": 4818,
+  "valid_frames_airborne": 4860,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": -1.2384320874999872,
+    "cross_m": 1.2259566750000002
+   },
+   "+30s": {
+    "along_m": -21.56653392279412,
+    "cross_m": 20.48146252205882
+   },
+   "+60s": {
+    "along_m": -96.8339425110294,
+    "cross_m": 90.02572969852942
+   },
+   "+120s": {
+    "along_m": -159.52104474632347,
+    "cross_m": 232.67689358088236
+   },
+   "end": {
+    "along_m": -743.3112186875,
+    "cross_m": 817.346136875
+   },
+   "disp_ratio_after_loss": -9.561369474902238
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": -1.2559540874999868,
+    "cross_m": 1.5171606750000002
+   },
+   "+30s": {
+    "along_m": -23.81845592279413,
+    "cross_m": 20.90981952205882
+   },
+   "+60s": {
+    "along_m": -180.09691251102942,
+    "cross_m": 141.8856476985294
+   },
+   "+120s": {
+    "along_m": -1366.6860137463234,
+    "cross_m": 859.2104495808824
+   },
+   "end": {
+    "along_m": -2347.8816736875,
+    "cross_m": 1367.634724875
+   },
+   "disp_ratio_after_loss": -32.35997791470242
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": -1.1431920874999832,
+    "cross_m": 1.120887675
+   },
+   "+30s": {
+    "along_m": -20.975909922794116,
+    "cross_m": 20.354470522058822
+   },
+   "+60s": {
+    "along_m": -95.11467951102941,
+    "cross_m": 83.44195369852942
+   },
+   "+120s": {
+    "along_m": -101.69981274632349,
+    "cross_m": 131.26597458088236
+   },
+   "end": {
+    "along_m": -410.8096766875,
+    "cross_m": 400.596815875
+   },
+   "disp_ratio_after_loss": -4.837006990184934
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": -1.1475300874999874,
+    "cross_m": 1.127490675
+   },
+   "+30s": {
+    "along_m": -21.816768922794125,
+    "cross_m": 20.85298352205882
+   },
+   "+60s": {
+    "along_m": -163.7367555110294,
+    "cross_m": 155.9717856985294
+   },
+   "+120s": {
+    "along_m": -1396.0219957463237,
+    "cross_m": 1257.3534735808823
+   },
+   "end": {
+    "along_m": -2238.5625406875,
+    "cross_m": 2024.2054388749998
+   },
+   "disp_ratio_after_loss": -30.80671230366047
+  },
+  "EKF3_OF_records_airborne": 4862,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7102272727272727,
+    "changes_after_loss_s": [
+     1.01
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.44886363636364,
+    "changes_after_loss_s": [
+     5.01
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7102272727272727,
+    "changes_after_loss_s": [
+     1.01
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -186.58,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -186.58,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -185.81,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -185.81,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -185.8,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -185.8,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    -185.8,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -185.8,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    4.93,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    4.93,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    152.99,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    152.99,
+    "EKF3 IMU0 fusing optical flow"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.01,
+   "duration_in_cruise_s": 139.8,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.041707187520003686,
+    "cross_m": 0.12062099999999987
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "fwdc_blank_r2": {
+  "window_s": [
+   30.296,
+   332.165
+  ],
+  "takeoff_s": 28.466,
+  "t_loss_s": 29.998,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -0.29799999999999827,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 4,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": 0.27744912499999597,
+    "cross_m": 1.5042324375
+   },
+   "+30s": {
+    "along_m": -4.704501463235296,
+    "cross_m": 20.219870790441178
+   },
+   "+60s": {
+    "along_m": -9.692895639705885,
+    "cross_m": 67.05619543750001
+   },
+   "+120s": {
+    "along_m": 371.1697554027777,
+    "cross_m": 34.21398265972222
+   },
+   "end": {
+    "along_m": -11444.388976875001,
+    "cross_m": 37466.3709524375
+   },
+   "disp_ratio_after_loss": -74.83906497000719
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": 0.28376012499999703,
+    "cross_m": 1.4644064375
+   },
+   "+30s": {
+    "along_m": -5.643682463235297,
+    "cross_m": 20.918181790441174
+   },
+   "+60s": {
+    "along_m": -78.17453063970589,
+    "cross_m": 147.7400574375
+   },
+   "+120s": {
+    "along_m": -1174.4439985972222,
+    "cross_m": 1137.5018226597222
+   },
+   "end": {
+    "along_m": -20424.646438875003,
+    "cross_m": 35378.7107654375
+   },
+   "disp_ratio_after_loss": -134.34895496799447
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": 0.3445111249999968,
+    "cross_m": 1.4849544375000001
+   },
+   "+30s": {
+    "along_m": -4.155586463235297,
+    "cross_m": 20.445265790441177
+   },
+   "+60s": {
+    "along_m": -7.528234639705886,
+    "cross_m": 56.2626964375
+   },
+   "+120s": {
+    "along_m": 466.3160064027778,
+    "cross_m": 32.38273565972222
+   },
+   "end": {
+    "along_m": 7907.082235125001,
+    "cross_m": -5239.7934705625
+   },
+   "disp_ratio_after_loss": 53.39822978444227
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": 0.2889081249999963,
+    "cross_m": 1.7554864375000003
+   },
+   "+30s": {
+    "along_m": -5.2454584632352965,
+    "cross_m": 24.248344790441177
+   },
+   "+60s": {
+    "along_m": -74.16399863970588,
+    "cross_m": 154.9290234375
+   },
+   "+120s": {
+    "along_m": -895.7422265972223,
+    "cross_m": 1221.2348956597223
+   },
+   "end": {
+    "along_m": -15630.602768875,
+    "cross_m": 17239.8203854375
+   },
+   "disp_ratio_after_loss": -102.58004270078321
+  },
+  "EKF3_OF_records_airborne": 7,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.26507620941020543,
+    "changes_after_loss_s": [
+     1.1
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.40954274353876,
+    "changes_after_loss_s": [
+     5.1
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.26507620941020543,
+    "changes_after_loss_s": [
+     1.1
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -25.0,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -25.0,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -23.75,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -23.75,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -20.17,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -20.16,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -19.04,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -19.03,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    5.02,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    5.02,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    313.26,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    313.26,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.1,
+   "duration_in_cruise_s": 301.0,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.01053250404641548,
+    "cross_m": 0.027337
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "fwdc_blank_r1": {
+  "window_s": [
+   29.735,
+   331.751
+  ],
+  "takeoff_s": 27.907,
+  "t_loss_s": 29.437,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -0.29799999999999827,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 2,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": -0.8702368125,
+    "cross_m": 0.7467606875
+   },
+   "+30s": {
+    "along_m": -15.534879165441176,
+    "cross_m": 14.292474099264705
+   },
+   "+60s": {
+    "along_m": -58.99551545955882,
+    "cross_m": 54.170225511029415
+   },
+   "+120s": {
+    "along_m": 71.51035977573528,
+    "cross_m": -35.60263995955882
+   },
+   "end": {
+    "along_m": -16463.5633748125,
+    "cross_m": 36489.559999687495
+   },
+   "disp_ratio_after_loss": -108.04645391688646
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": -0.8184498124999999,
+    "cross_m": 0.7489096875
+   },
+   "+30s": {
+    "along_m": -16.305976165441177,
+    "cross_m": 15.036669099264705
+   },
+   "+60s": {
+    "along_m": -130.9589434595588,
+    "cross_m": 121.31666751102941
+   },
+   "+120s": {
+    "along_m": -1093.6947382242647,
+    "cross_m": 890.8402180404412
+   },
+   "end": {
+    "along_m": -21523.8519498125,
+    "cross_m": 10791.4953296875
+   },
+   "disp_ratio_after_loss": -141.5632881730773
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": -0.8242288125000004,
+    "cross_m": 0.5630456875
+   },
+   "+30s": {
+    "along_m": -15.360250165441174,
+    "cross_m": 12.268393099264706
+   },
+   "+60s": {
+    "along_m": -57.421096459558825,
+    "cross_m": 42.099676511029415
+   },
+   "+120s": {
+    "along_m": 87.89612277573531,
+    "cross_m": -333.4065599595589
+   },
+   "end": {
+    "along_m": -26156.1219668125,
+    "cross_m": -1217.6741283125002
+   },
+   "disp_ratio_after_loss": -172.2451404209427
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": -0.8370228124999999,
+    "cross_m": 0.5624726875
+   },
+   "+30s": {
+    "along_m": -16.444568165441176,
+    "cross_m": 12.544011099264706
+   },
+   "+60s": {
+    "along_m": -130.13149545955883,
+    "cross_m": 105.2053085110294
+   },
+   "+120s": {
+    "along_m": -1189.0806612242648,
+    "cross_m": 997.1186460404411
+   },
+   "end": {
+    "along_m": -17820.9794418125,
+    "cross_m": 16915.0079616875
+   },
+   "disp_ratio_after_loss": -117.03730269161852
+  },
+  "EKF3_OF_records_airborne": 2,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.26490066225165565,
+    "changes_after_loss_s": [
+     1.1
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.41059602649007,
+    "changes_after_loss_s": [
+     5.1
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.26490066225165565,
+    "changes_after_loss_s": [
+     1.1
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -24.5,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -24.5,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -23.29,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -23.28,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -23.27,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -23.27,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -23.26,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -23.26,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    5.02,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    5.02,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    315.21,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    315.21,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -0.9,
+   "duration_in_cruise_s": 301.3,
+   "valid_until_cruise_end": false
+  }
+ },
+ "fwdplainc_trans_r3": {
+  "window_s": [
+   29.768,
+   331.256
+  ],
+  "takeoff_s": 27.92,
+  "t_loss_s": 190.84,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.072,
+  "valid_frames_in_cruise": 4817,
+  "valid_frames_airborne": 4873,
+  "ukf_baseline": {
+   "+10s": {
+    "along_m": -1.723442230769237,
+    "cross_m": 2.2602313846153845
+   },
+   "+30s": {
+    "along_m": -27.091798819004538,
+    "cross_m": 17.919807678733033
+   },
+   "+60s": {
+    "along_m": -120.22592264253393,
+    "cross_m": 66.85529767873304
+   },
+   "+120s": {
+    "along_m": -211.35335095299146,
+    "cross_m": 223.74915649572648
+   },
+   "end": {
+    "along_m": -968.1759892307691,
+    "cross_m": 382.5198613846154
+   },
+   "disp_ratio_after_loss": -12.79750278738316
+  },
+  "fgo_baseline": {
+   "+10s": {
+    "along_m": -1.5192762307692362,
+    "cross_m": 2.0975503846153845
+   },
+   "+30s": {
+    "along_m": -26.854943819004546,
+    "cross_m": 19.17711067873303
+   },
+   "+60s": {
+    "along_m": -201.00791464253393,
+    "cross_m": 113.60803067873304
+   },
+   "+120s": {
+    "along_m": -1702.9514919529915,
+    "cross_m": 555.7573054957265
+   },
+   "end": {
+    "along_m": -3281.968148230769,
+    "cross_m": 905.0708083846155
+   },
+   "disp_ratio_after_loss": -45.77141880919274
+  },
+  "ukf_heading": {
+   "+10s": {
+    "along_m": -1.1310942307692358,
+    "cross_m": 1.1201433846153845
+   },
+   "+30s": {
+    "along_m": -20.92949181900454,
+    "cross_m": 20.50818467873303
+   },
+   "+60s": {
+    "along_m": -94.05914664253393,
+    "cross_m": 88.15315467873305
+   },
+   "+120s": {
+    "along_m": -115.3203889529915,
+    "cross_m": 218.5570674957265
+   },
+   "end": {
+    "along_m": -623.3793802307692,
+    "cross_m": 418.15664038461534
+   },
+   "disp_ratio_after_loss": -7.883796780753586
+  },
+  "fgo_heading": {
+   "+10s": {
+    "along_m": -1.126975230769247,
+    "cross_m": 1.1061423846153848
+   },
+   "+30s": {
+    "along_m": -21.576751819004542,
+    "cross_m": 21.058302678733032
+   },
+   "+60s": {
+    "along_m": -162.12281864253396,
+    "cross_m": 152.356600678733
+   },
+   "+120s": {
+    "along_m": -1180.4911709529915,
+    "cross_m": 1096.9406444957265
+   },
+   "end": {
+    "along_m": -1897.4307342307693,
+    "cross_m": 1806.8306613846155
+   },
+   "disp_ratio_after_loss": -26.040337847270695
+  },
+  "EKF3_OF_records_airborne": 4875,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7122507122507122,
+    "changes_after_loss_s": [
+     1.03
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.43874643874643,
+    "changes_after_loss_s": [
+     5.03
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7122507122507122,
+    "changes_after_loss_s": [
+     1.03
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -185.87,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -185.87,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -184.63,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -184.63,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -182.63,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -182.62,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -180.18,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -180.18,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    5.01,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    5.02,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    153.3,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    153.3,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.03,
+   "duration_in_cruise_s": 139.4,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.052007667873539276,
+    "cross_m": 0.12440399999999988
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "p1c_fwdc_blank": {
+  "window_s": [
+   30.494,
+   332.774
+  ],
+  "takeoff_s": 28.663,
+  "t_loss_s": 29.371,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -1.123000000000001,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 3,
+  "ukf": {
+   "+10s": {
+    "along_m": -1.2936029374999967,
+    "cross_m": 1.2637796875
+   },
+   "+30s": {
+    "along_m": -19.105875113970587,
+    "cross_m": 18.848619922794118
+   },
+   "+60s": {
+    "along_m": -71.18652427083333,
+    "cross_m": 70.22530435416667
+   },
+   "+120s": {
+    "along_m": 24.882900003676475,
+    "cross_m": 50.472920569852946
+   },
+   "end": {
+    "along_m": -15018.8550729375,
+    "cross_m": 30925.403097687496
+   },
+   "disp_ratio_after_loss": -98.38381887143088
+  },
+  "fgo": {
+   "+10s": {
+    "along_m": -1.231171937499997,
+    "cross_m": 1.2572336874999999
+   },
+   "+30s": {
+    "along_m": -19.747657113970586,
+    "cross_m": 19.456081922794116
+   },
+   "+60s": {
+    "along_m": -144.46543227083333,
+    "cross_m": 139.5007243541667
+   },
+   "+120s": {
+    "along_m": -1042.9395529963235,
+    "cross_m": 922.6399505698528
+   },
+   "end": {
+    "along_m": -32086.1599959375,
+    "cross_m": 9937.2466856875
+   },
+   "disp_ratio_after_loss": -211.32278344985093
+  },
+  "EKF3_OF_records_airborne": 6,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": [
+     1.12
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.67681111478663,
+    "changes_after_loss_s": [
+     5.12
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": [
+     1.12
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -24.37,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -24.37,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -23.13,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -23.13,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -21.23,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -21.23,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -18.71,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    -18.7,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    5.05,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    5.05,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    315.06,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    315.06,
+    "EKF3 IMU0 fusing optical flow"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -0.08,
+   "duration_in_cruise_s": 302.4,
+   "valid_until_cruise_end": false
+  }
+ },
+ "dsn_blank_r3": {
+  "window_s": [
+   30.672,
+   333.265
+  ],
+  "takeoff_s": 28.553,
+  "t_loss_s": 29.239,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -1.4329999999999998,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 2,
+  "ukf": {
+   "+10s": {
+    "along_m": -0.44100150000000227,
+    "cross_m": 1.007251794117647
+   },
+   "+30s": {
+    "along_m": -9.987685441176474,
+    "cross_m": 15.625903323529412
+   },
+   "+60s": {
+    "along_m": -7.976950147058822,
+    "cross_m": 28.85585414705882
+   },
+   "+120s": {
+    "along_m": 489.2630930882353,
+    "cross_m": -52.715670970588235
+   },
+   "end": {
+    "along_m": -7247.4326425,
+    "cross_m": 28243.572566500003
+   },
+   "disp_ratio_after_loss": -46.91001906770375
+  },
+  "fgo": {
+   "+10s": {
+    "along_m": -0.4138655000000022,
+    "cross_m": 0.9866847941176471
+   },
+   "+30s": {
+    "along_m": -11.133302441176474,
+    "cross_m": 16.66845632352941
+   },
+   "+60s": {
+    "along_m": -98.95431414705882,
+    "cross_m": 123.79630614705883
+   },
+   "+120s": {
+    "along_m": -1254.0953289117647,
+    "cross_m": 1056.3797760294117
+   },
+   "end": {
+    "along_m": -25840.464325499997,
+    "cross_m": 19831.4730945
+   },
+   "disp_ratio_after_loss": -169.82147563443513
+  },
+  "EKF3_OF_records_airborne": 3,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.81031064111038,
+    "changes_after_loss_s": [
+     5.03
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -24.26,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -24.26,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -23.0,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -23.0,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -18.74,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -18.73,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -17.88,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -17.87,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    5.01,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    5.02,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    316.43,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    316.43,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -0.07,
+   "duration_in_cruise_s": 303.1,
+   "valid_until_cruise_end": false
+  }
+ },
+ "dsn_trans_r2": {
+  "window_s": [
+   30.455,
+   332.334
+  ],
+  "takeoff_s": 28.624,
+  "t_loss_s": 191.533,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.07799999999997,
+  "valid_frames_in_cruise": 4818,
+  "valid_frames_airborne": 4874,
+  "ukf": {
+   "+10s": {
+    "along_m": -2.1254596797385688,
+    "cross_m": 2.77606130718954
+   },
+   "+30s": {
+    "along_m": -29.96916750326797,
+    "cross_m": 15.80944477777778
+   },
+   "+60s": {
+    "along_m": -131.21816288194447,
+    "cross_m": 51.248077152777775
+   },
+   "+120s": {
+    "along_m": -258.3268170555556,
+    "cross_m": 221.5667618888889
+   },
+   "end": {
+    "along_m": -1071.7772184444443,
+    "cross_m": 270.8150597777777
+   },
+   "disp_ratio_after_loss": -14.231292790425645
+  },
+  "fgo": {
+   "+10s": {
+    "along_m": -1.5422156797385753,
+    "cross_m": 2.150290307189543
+   },
+   "+30s": {
+    "along_m": -27.19625250326797,
+    "cross_m": 19.12159677777778
+   },
+   "+60s": {
+    "along_m": -203.20854788194447,
+    "cross_m": 111.84965215277778
+   },
+   "+120s": {
+    "along_m": -1648.3610270555557,
+    "cross_m": 529.768466888889
+   },
+   "end": {
+    "along_m": -2758.8277834444443,
+    "cross_m": 785.2721147777778
+   },
+   "disp_ratio_after_loss": -38.20638823522583
+  },
+  "EKF3_OF_records_airborne": 4875,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7102272727272727,
+    "changes_after_loss_s": [
+     1.02
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.44886363636364,
+    "changes_after_loss_s": [
+     5.02
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.7102272727272727,
+    "changes_after_loss_s": [
+     1.02
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -186.37,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -186.37,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -185.11,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -185.1,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -182.49,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -182.49,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -180.5,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -180.5,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    4.95,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    4.95,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    153.96,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    153.96,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.02,
+   "duration_in_cruise_s": 139.8,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.03990443957472678,
+    "cross_m": 0.12696299999999994
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "ds_blank_r2": {
+  "window_s": [
+   30.307,
+   333.246
+  ],
+  "takeoff_s": 28.467,
+  "t_loss_s": 28.467,
+  "case": "C",
+  "t_loss_after_cruise_start_s": -1.8399999999999999,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 0,
+  "EKF3_OF_records_airborne": 3,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -23.55,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -23.55,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -22.31,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -22.31,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -22.26,
+    "EKF3 IMU0 MAG0 initial yaw alignment complete"
+   ],
+   [
+    -22.25,
+    "EKF3 IMU1 MAG0 initial yaw alignment complete"
+   ],
+   [
+    -21.21,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -21.21,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    1.83,
+    "EKF3 lane switch 1"
+   ],
+   [
+    1.99,
+    "EKF3 lane switch 0"
+   ],
+   [
+    317.16,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    317.16,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -4.96,
+   "duration_in_cruise_s": 309.7,
+   "valid_until_cruise_end": false
+  }
+ },
+ "ds_trans_r2": {
+  "window_s": [
+   29.836,
+   331.341
+  ],
+  "takeoff_s": 27.987,
+  "t_loss_s": 190.906,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.07,
+  "valid_frames_in_cruise": 4817,
+  "valid_frames_airborne": 4859,
+  "EKF3_OF_records_airborne": 4863,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 92.48913718187461,
+    "after_loss_pct": 0.7122507122507122,
+    "changes_after_loss_s": [
+     1.03
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 7.510862818125388,
+    "after_loss_pct": 96.43874643874643,
+    "changes_after_loss_s": [
+     5.03
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 92.48913718187461,
+    "after_loss_pct": 0.7122507122507122,
+    "changes_after_loss_s": [
+     1.03
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -185.86,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -185.86,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -184.6,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -184.59,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -184.56,
+    "EKF3 IMU1 MAG0 initial yaw alignment complete"
+   ],
+   [
+    -184.56,
+    "EKF3 IMU0 MAG0 initial yaw alignment complete"
+   ],
+   [
+    -181.6,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -181.6,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -160.87,
+    "EKF3 lane switch 1"
+   ],
+   [
+    -149.06,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -148.95,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    4.98,
+    "EKF3 IMU0 stopped aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 1.03,
+   "duration_in_cruise_s": 139.4,
+   "valid_until_cruise_end": false
+  },
+  "EKF3_valid_period": {
+   "end": {
+    "along_m": -0.036462703439582356,
+    "cross_m": 0.027489999999999997
+   },
+   "disp_ratio_after_loss": null
+  }
+ },
+ "ds_trans_r3": {
+  "window_s": [
+   30.093,
+   332.98
+  ],
+  "takeoff_s": 28.263,
+  "t_loss_s": 191.17,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.077,
+  "valid_frames_in_cruise": 4818,
+  "valid_frames_airborne": 4873,
+  "EKF3_OF_records_airborne": 4873,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.6351446718419196,
+    "changes_after_loss_s": [
+     0.92
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 96.47141848976712,
+    "changes_after_loss_s": [
+     5.02
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 0.6351446718419196,
+    "changes_after_loss_s": [
+     0.92
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -186.27,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -186.27,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -185.95,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -185.95,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -185.87,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -185.87,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -185.87,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -185.87,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    -185.86,
+    "EKF3 IMU0 MAG0 initial yaw alignment complete"
+   ],
+   [
+    -185.86,
+    "EKF3 IMU1 MAG0 initial yaw alignment complete"
+   ],
+   [
+    4.92,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    4.92,
+    "EKF3 IMU0 stopped aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 0.92,
+   "duration_in_cruise_s": 140.8,
+   "valid_until_cruise_end": false
+  }
+ },
+ "ds_trans_r1": {
+  "window_s": [
+   30.172,
+   332.705
+  ],
+  "takeoff_s": 28.329,
+  "t_loss_s": 191.236,
+  "case": "B",
+  "t_loss_after_cruise_start_s": 161.064,
+  "valid_frames_in_cruise": 4817,
+  "valid_frames_airborne": 4873,
+  "EKF3_OF_records_airborne": 4877,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": 100.0,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": 92.73743016759776,
+    "after_loss_pct": 0.6364922206506365,
+    "changes_after_loss_s": [
+     0.94
+    ]
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": 7.262569832402235,
+    "after_loss_pct": 96.46393210749646,
+    "changes_after_loss_s": [
+     5.04
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": 92.73743016759776,
+    "after_loss_pct": 0.6364922206506365,
+    "changes_after_loss_s": [
+     0.94
+    ]
+   },
+   "dead_reckoning": {
+    "before_loss_pct": 0.0,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -186.26,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -186.26,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -185.02,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -185.01,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -184.96,
+    "EKF3 IMU0 MAG0 initial yaw alignment complete"
+   ],
+   [
+    -184.95,
+    "EKF3 IMU1 MAG0 initial yaw alignment complete"
+   ],
+   [
+    -183.9,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -183.9,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -160.92,
+    "EKF3 lane switch 1"
+   ],
+   [
+    -149.45,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -149.36,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    4.94,
+    "EKF3 IMU0 stopped aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": 0.94,
+   "duration_in_cruise_s": 140.5,
+   "valid_until_cruise_end": false
+  }
+ },
+ "ds_blank_r3": {
+  "window_s": [
+   30.31,
+   332.812
+  ],
+  "takeoff_s": 28.465,
+  "t_loss_s": 29.14,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -1.1699999999999982,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 1,
+  "EKF3_OF_records_airborne": 6,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -24.22,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -24.22,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -22.99,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -22.98,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -22.93,
+    "EKF3 IMU0 MAG0 initial yaw alignment complete"
+   ],
+   [
+    -22.92,
+    "EKF3 IMU1 MAG0 initial yaw alignment complete"
+   ],
+   [
+    -20.53,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -20.53,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    316.01,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    316.01,
+    "EKF3 IMU1 started relative aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -4.93,
+   "duration_in_cruise_s": 308.5,
+   "valid_until_cruise_end": false
+  }
+ },
+ "ds_blank_r1": {
+  "window_s": [
+   29.863,
+   332.677
+  ],
+  "takeoff_s": 28.011,
+  "t_loss_s": 28.678,
+  "case": "A",
+  "t_loss_after_cruise_start_s": -1.1849999999999987,
+  "valid_frames_in_cruise": 0,
+  "valid_frames_airborne": 1,
+  "EKF3_OF_records_airborne": 2,
+  "flow_fused_airborne": true,
+  "EKF3_flags": {
+   "horiz_vel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 100.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "horiz_pos_abs": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "const_pos_mode": {
+    "before_loss_pct": null,
+    "after_loss_pct": 98.71202113606341,
+    "changes_after_loss_s": [
+     5.09
+    ]
+   },
+   "pred_horiz_pos_rel": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   },
+   "dead_reckoning": {
+    "before_loss_pct": null,
+    "after_loss_pct": 0.0,
+    "changes_after_loss_s": []
+   }
+  },
+  "EKF3_messages_rel_loss_s": [
+   [
+    -23.81,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    -23.81,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    -22.83,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    -22.83,
+    "EKF3 IMU0 fusing optical flow"
+   ],
+   [
+    -22.82,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    -22.82,
+    "EKF3 IMU1 started relative aiding"
+   ],
+   [
+    -22.81,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    -22.81,
+    "EKF3 IMU0 started relative aiding"
+   ],
+   [
+    -22.81,
+    "EKF3 IMU1 MAG0 initial yaw alignment complete"
+   ],
+   [
+    -22.8,
+    "EKF3 IMU0 MAG0 initial yaw alignment complete"
+   ],
+   [
+    5.0,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    5.0,
+    "EKF3 IMU1 stopped aiding"
+   ]
+  ],
+  "EKF3_invalid_period": {
+   "start_rel_loss_s": -0.11,
+   "duration_in_cruise_s": 303.1,
+   "valid_until_cruise_end": false
+  }
+ }
+}

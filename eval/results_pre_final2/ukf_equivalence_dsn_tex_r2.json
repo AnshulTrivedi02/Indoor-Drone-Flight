@@ -1,0 +1,69 @@
+{
+ "log": "tex",
+ "events": 45277,
+ "window_s": [
+  30.556,
+  333.044
+ ],
+ "events_in_window": 40510,
+ "dt_step_s": 0.015002757754876382,
+ "E1_E2": {
+  "max_m": 1.722499534164522e-05,
+  "rms_m": 7.920429832998095e-06,
+  "at_end_m": 1.7224303284983753e-05,
+  "band": "max <= 0.05, rms <= 0.01",
+  "pass": true
+ },
+ "E3": {
+  "max_deg": 1.3437864444510943e-05,
+  "pass": true
+ },
+ "E4": {
+  "max_gyro_z_bias_deg_per_min": 3.363288955972591e-06,
+  "max_accel_bias_mps2": 2.6092024147195766e-07,
+  "pass": true
+ },
+ "E5": {
+  "flow_x": {
+   "n": 9166,
+   "identical_frac": 1.0,
+   "accepted_python": 9045,
+   "accepted_port": 9045,
+   "count_rel_diff": 0.0
+  },
+  "flow_y": {
+   "n": 9166,
+   "identical_frac": 1.0,
+   "accepted_python": 9045,
+   "accepted_port": 9045,
+   "count_rel_diff": 0.0
+  },
+  "range": {
+   "n": 9166,
+   "identical_frac": 1.0,
+   "accepted_python": 9166,
+   "accepted_port": 9166,
+   "count_rel_diff": 0.0
+  },
+  "yaw_pseudo": {
+   "n": 2016,
+   "identical_frac": 1.0,
+   "accepted_python": 73,
+   "accepted_port": 73,
+   "count_rel_diff": 0.0
+  },
+  "pass": true
+ },
+ "diag_first_divergence": {
+  "event": 491,
+  "type": 0,
+  "t": 14.087079,
+  "dpos_m": 1.0055146488382955e-06,
+  "dyaw_deg": 2.3388221572360695e-08
+ },
+ "diag_first_event_diff": {
+  "dpos_m": 7.185008144111208e-11,
+  "dyaw_deg": 1.4966163664720208e-09
+ },
+ "pass": true
+}

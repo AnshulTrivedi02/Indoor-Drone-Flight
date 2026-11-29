@@ -1,0 +1,114 @@
+{
+ "fwdc_tex_r1": {
+  "UKF_d10": {
+   "convergence_s": 0.011079999999999757,
+   "xtrack_peak_m": 1.8674873428305876,
+   "xtrack_int_60s_ms": 3.1060324770646712,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.16642735251750823
+  },
+  "FGO_d10": {
+   "convergence_s": 0.006071999999999633,
+   "xtrack_peak_m": 0.08841824278201246,
+   "xtrack_int_60s_ms": 0.35901446468350007,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5007168185832117
+  },
+  "UKF_d30": {
+   "convergence_s": 0.011079999999999757,
+   "xtrack_peak_m": 1.8622883428305876,
+   "xtrack_int_60s_ms": 2.847314012454317,
+   "first40_accepted": 39,
+   "first40_pred_sigma_deg": 0.1665348132087406
+  },
+  "FGO_d30": {
+   "convergence_s": 0.006071999999999633,
+   "xtrack_peak_m": 0.09337624278201247,
+   "xtrack_int_60s_ms": 0.2688178590755915,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5007158457149241
+  },
+  "fgo_le_ukf_all_deltas": true,
+  "ratio": [
+   0.11558619149494005,
+   0.09441103366181833
+  ],
+  "ratio_decreasing": true
+ },
+ "fwdc_tex_r2": {
+  "UKF_d10": {
+   "convergence_s": 0.03299300000000116,
+   "xtrack_peak_m": 1.5225499426250597,
+   "xtrack_int_60s_ms": 16.688876226744306,
+   "first40_accepted": 36,
+   "first40_pred_sigma_deg": 0.16777511437978354
+  },
+  "FGO_d10": {
+   "convergence_s": 0.05746300000000204,
+   "xtrack_peak_m": 0.3707625367301665,
+   "xtrack_int_60s_ms": 21.112344308170897,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5003991786771974
+  },
+  "UKF_d30": {
+   "convergence_s": 0.03299300000000116,
+   "xtrack_peak_m": 1.4808519426250597,
+   "xtrack_int_60s_ms": 19.224281203162803,
+   "first40_accepted": 36,
+   "first40_pred_sigma_deg": 0.16777432392233813
+  },
+  "FGO_d30": {
+   "convergence_s": 0.05746300000000204,
+   "xtrack_peak_m": 0.36958145163479955,
+   "xtrack_int_60s_ms": 21.183281866656397,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5003988350957576
+  },
+  "fgo_le_ukf_all_deltas": false,
+  "ratio": [
+   1.265054879749056,
+   1.1019024140768028
+  ],
+  "ratio_decreasing": true
+ },
+ "fwdc_tex_r3": {
+  "UKF_d10": {
+   "convergence_s": 0.024998000000000076,
+   "xtrack_peak_m": 1.9038902565726998,
+   "xtrack_int_60s_ms": 4.484348551861687,
+   "first40_accepted": 39,
+   "first40_pred_sigma_deg": 0.16848018197186737
+  },
+  "FGO_d10": {
+   "convergence_s": 0.03165400000000318,
+   "xtrack_peak_m": 0.09870274190331887,
+   "xtrack_int_60s_ms": 0.24305757225280866,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5007370773810181
+  },
+  "UKF_d30": {
+   "convergence_s": 0.024998000000000076,
+   "xtrack_peak_m": 1.8985482565726999,
+   "xtrack_int_60s_ms": 4.153874368868081,
+   "first40_accepted": 39,
+   "first40_pred_sigma_deg": 0.16848022827150913
+  },
+  "FGO_d30": {
+   "convergence_s": 0.03165400000000318,
+   "xtrack_peak_m": 0.10160274190331887,
+   "xtrack_int_60s_ms": 0.1863815070050793,
+   "first40_accepted": 40,
+   "first40_pred_sigma_deg": 0.5007359608636125
+  },
+  "fgo_le_ukf_all_deltas": false,
+  "ratio": [
+   0.05420131139268886,
+   0.04486931728170386
+  ],
+  "ratio_decreasing": true
+ },
+ "decision": {
+  "a_fgo_at_least_as_fast": false,
+  "b_advantage_grows": true
+ }
+}

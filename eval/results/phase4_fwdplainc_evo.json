@@ -1,0 +1,578 @@
+{
+ "window_def": {
+  "source": "ukf/ground_truth.tum",
+  "speed_mps": 0.3,
+  "boxcar_s": 0.42,
+  "rule": "largest contiguous run",
+  "metric": "evo -a (cruise)"
+ },
+ "trials": {
+  "fwdplainc_tex_r1": {
+   "window_s": [
+    29.93,
+    332.138
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 147.175641477761,
+      "true_travel": 151.00488900000002,
+      "disp_ratio": 0.9746415659281136,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.075241
+     }
+    },
+    "UKF_baseline": {
+     "failure": {
+      "final_disp": 143.27984996823113,
+      "true_travel": 151.00874673961476,
+      "disp_ratio": 0.9488182178962745,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 5.023202
+     }
+    },
+    "FGO_baseline": {
+     "failure": {
+      "final_disp": 146.68600606577516,
+      "true_travel": 151.00210235586073,
+      "disp_ratio": 0.9714169788185201,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.536324
+     }
+    },
+    "UKF_heading": {
+     "failure": {
+      "final_disp": 150.53938836133543,
+      "true_travel": 151.00874673961476,
+      "disp_ratio": 0.9968918464101377,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 0.187642
+     }
+    },
+    "FGO_heading": {
+     "failure": {
+      "final_disp": 150.74077388116476,
+      "true_travel": 151.00210235586073,
+      "disp_ratio": 0.9982693719450335,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 0.149586
+     }
+    }
+   }
+  },
+  "fwdplainc_trans_r1": {
+   "window_s": [
+    29.881,
+    331.685
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.06607607891665486,
+      "true_travel": 150.804514,
+      "disp_ratio": 0.00043815716893364913,
+      "onset_gt_dist": 83.022076
+     },
+     "ate_a_cruise": {
+      "+0.00": 41.478765
+     }
+    },
+    "UKF_baseline": {
+     "failure": {
+      "final_disp": 989.387897888341,
+      "true_travel": 150.8151605621305,
+      "disp_ratio": 6.560268173309726,
+      "onset_gt_dist": 92.69340914811292
+     },
+     "ate_a_cruise": {
+      "+0.00": 138.243224
+     }
+    },
+    "FGO_baseline": {
+     "failure": {
+      "final_disp": 2580.6215693721856,
+      "true_travel": 150.80506489344384,
+      "disp_ratio": 17.112300380598004,
+      "onset_gt_dist": 93.29772078359402
+     },
+     "ate_a_cruise": {
+      "+0.00": 547.385882
+     }
+    },
+    "UKF_heading": {
+     "failure": {
+      "final_disp": 844.2335089431987,
+      "true_travel": 150.8151605621305,
+      "disp_ratio": 5.59780267312983,
+      "onset_gt_dist": 94.18571763578927
+     },
+     "ate_a_cruise": {
+      "+0.00": 119.218051
+     }
+    },
+    "FGO_heading": {
+     "failure": {
+      "final_disp": 2948.570035827249,
+      "true_travel": 150.80506489344384,
+      "disp_ratio": 19.552195000285007,
+      "onset_gt_dist": 94.06417871951993
+     },
+     "ate_a_cruise": {
+      "+0.00": 639.824824
+     }
+    }
+   }
+  },
+  "fwdplainc_blank_r1": {
+   "window_s": [
+    29.789,
+    330.977
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.07696454441494473,
+      "true_travel": 150.503951,
+      "disp_ratio": 0.000511378896723746,
+      "onset_gt_dist": 15.083791
+     },
+     "ate_a_cruise": {
+      "+0.00": 43.452781
+     }
+    },
+    "UKF_baseline": {
+     "failure": {
+      "final_disp": 30263.660564341175,
+      "true_travel": 150.49945837084908,
+      "disp_ratio": 201.08816929937257,
+      "onset_gt_dist": 22.195500415726524
+     },
+     "ate_a_cruise": {
+      "+0.00": 8782.611809
+     }
+    },
+    "FGO_baseline": {
+     "failure": {
+      "final_disp": 22603.03834099439,
+      "true_travel": 150.48839762893942,
+      "disp_ratio": 150.19788034906784,
+      "onset_gt_dist": 19.39830511425481
+     },
+     "ate_a_cruise": {
+      "+0.00": 6523.827738
+     }
+    },
+    "UKF_heading": {
+     "failure": {
+      "final_disp": 34275.17525436048,
+      "true_travel": 150.49945837084908,
+      "disp_ratio": 227.7428478838924,
+      "onset_gt_dist": 22.20299248378911
+     },
+     "ate_a_cruise": {
+      "+0.00": 10560.750344
+     }
+    },
+    "FGO_heading": {
+     "failure": {
+      "final_disp": 26553.857085445576,
+      "true_travel": 150.48839762893942,
+      "disp_ratio": 176.45119161225742,
+      "onset_gt_dist": 19.164974023044532
+     },
+     "ate_a_cruise": {
+      "+0.00": 7611.489716
+     }
+    }
+   }
+  },
+  "fwdplainc_tex_r2": {
+   "window_s": [
+    30.049,
+    331.306
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 146.7959803067134,
+      "true_travel": 150.537347,
+      "disp_ratio": 0.9751465880869642,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.056744
+     }
+    },
+    "UKF_baseline": {
+     "failure": {
+      "final_disp": 125.40329888490935,
+      "true_travel": 150.53247227957783,
+      "disp_ratio": 0.8330647665973552,
+      "onset_gt_dist": 127.82613364552739
+     },
+     "ate_a_cruise": {
+      "+0.00": 11.194393
+     }
+    },
+    "FGO_baseline": {
+     "failure": {
+      "final_disp": 146.27826550587582,
+      "true_travel": 150.5297036194715,
+      "disp_ratio": 0.9717568160212219,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.51762
+     }
+    },
+    "UKF_heading": {
+     "failure": {
+      "final_disp": 150.11768677471397,
+      "true_travel": 150.53247227957783,
+      "disp_ratio": 0.9972445446581553,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 0.151479
+     }
+    },
+    "FGO_heading": {
+     "failure": {
+      "final_disp": 150.34951960107261,
+      "true_travel": 150.5297036194715,
+      "disp_ratio": 0.9988030002446935,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 0.094237
+     }
+    }
+   }
+  },
+  "fwdplainc_trans_r2": {
+   "window_s": [
+    29.951,
+    331.586
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.17686549147304004,
+      "true_travel": 150.704326,
+      "disp_ratio": 0.0011735926643077256,
+      "onset_gt_dist": 82.98868
+     },
+     "ate_a_cruise": {
+      "+0.00": 41.440278
+     }
+    },
+    "UKF_baseline": {
+     "failure": {
+      "final_disp": 998.5899583638067,
+      "true_travel": 150.72234790438688,
+      "disp_ratio": 6.625360951763292,
+      "onset_gt_dist": 93.81757500145618
+     },
+     "ate_a_cruise": {
+      "+0.00": 129.504236
+     }
+    },
+    "FGO_baseline": {
+     "failure": {
+      "final_disp": 3127.370062206185,
+      "true_travel": 150.71684628329888,
+      "disp_ratio": 20.749970154814292,
+      "onset_gt_dist": 94.09474983804711
+     },
+     "ate_a_cruise": {
+      "+0.00": 650.620455
+     }
+    },
+    "UKF_heading": {
+     "failure": {
+      "final_disp": 963.8926303858941,
+      "true_travel": 150.72234790438688,
+      "disp_ratio": 6.3951540285011665,
+      "onset_gt_dist": 94.54513534620969
+     },
+     "ate_a_cruise": {
+      "+0.00": 122.725203
+     }
+    },
+    "FGO_heading": {
+     "failure": {
+      "final_disp": 3218.6077874571256,
+      "true_travel": 150.71684628329888,
+      "disp_ratio": 21.35532866317535,
+      "onset_gt_dist": 94.29501774585519
+     },
+     "ate_a_cruise": {
+      "+0.00": 716.976067
+     }
+    }
+   }
+  },
+  "fwdplainc_blank_r2": {
+   "window_s": [
+    30.098,
+    331.669
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.07335884963656396,
+      "true_travel": 150.704326,
+      "disp_ratio": 0.0004867733500666992,
+      "onset_gt_dist": 15.13945
+     },
+     "ate_a_cruise": {
+      "+0.00": 43.510757
+     }
+    },
+    "UKF_baseline": {
+     "failure": {
+      "final_disp": 30241.451728909487,
+      "true_travel": 150.69475535722995,
+      "disp_ratio": 200.68018729132618,
+      "onset_gt_dist": 33.53587687176743
+     },
+     "ate_a_cruise": {
+      "+0.00": 9294.262824
+     }
+    },
+    "FGO_baseline": {
+     "failure": {
+      "final_disp": 37835.45542535617,
+      "true_travel": 150.68690429535434,
+      "disp_ratio": 251.0865532893069,
+      "onset_gt_dist": 19.563750280790455
+     },
+     "ate_a_cruise": {
+      "+0.00": 10682.913525
+     }
+    },
+    "UKF_heading": {
+     "failure": {
+      "final_disp": 29970.776836264722,
+      "true_travel": 150.69475535722995,
+      "disp_ratio": 198.88400737781083,
+      "onset_gt_dist": 33.43826888085938
+     },
+     "ate_a_cruise": {
+      "+0.00": 9390.255179
+     }
+    },
+    "FGO_heading": {
+     "failure": {
+      "final_disp": 25570.516593908967,
+      "true_travel": 150.68690429535434,
+      "disp_ratio": 169.69302484169026,
+      "onset_gt_dist": 20.879792636860188
+     },
+     "ate_a_cruise": {
+      "+0.00": 7495.171504
+     }
+    }
+   }
+  },
+  "fwdplainc_tex_r3": {
+   "window_s": [
+    29.999,
+    331.784
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 146.90151355241662,
+      "true_travel": 150.748855,
+      "disp_ratio": 0.9744784698525015,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.082146
+     }
+    },
+    "UKF_baseline": {
+     "failure": {
+      "final_disp": 126.99931854707346,
+      "true_travel": 150.80608950692127,
+      "disp_ratio": 0.8421365407876636,
+      "onset_gt_dist": 130.35033565265863
+     },
+     "ate_a_cruise": {
+      "+0.00": 10.818971
+     }
+    },
+    "FGO_baseline": {
+     "failure": {
+      "final_disp": 146.1519905838542,
+      "true_travel": 150.80104457074907,
+      "disp_ratio": 0.9691709430784895,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 4.740214
+     }
+    },
+    "UKF_heading": {
+     "failure": {
+      "final_disp": 150.3574934465979,
+      "true_travel": 150.80608950692127,
+      "disp_ratio": 0.997025345184733,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 0.249505
+     }
+    },
+    "FGO_heading": {
+     "failure": {
+      "final_disp": 150.58699016384145,
+      "true_travel": 150.80104457074907,
+      "disp_ratio": 0.9985805509005795,
+      "onset_gt_dist": null
+     },
+     "ate_a_cruise": {
+      "+0.00": 0.221451
+     }
+    }
+   }
+  },
+  "fwdplainc_trans_r3": {
+   "window_s": [
+    29.768,
+    331.256
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.07824150061188755,
+      "true_travel": 150.626403,
+      "disp_ratio": 0.0005194408088725822,
+      "onset_gt_dist": 82.98868
+     },
+     "ate_a_cruise": {
+      "+0.00": 41.440708
+     }
+    },
+    "UKF_baseline": {
+     "failure": {
+      "final_disp": 909.1104303737079,
+      "true_travel": 150.64593812793035,
+      "disp_ratio": 6.034749039178742,
+      "onset_gt_dist": 92.67203135778338
+     },
+     "ate_a_cruise": {
+      "+0.00": 134.863363
+     }
+    },
+    "FGO_baseline": {
+     "failure": {
+      "final_disp": 3260.023943332944,
+      "true_travel": 150.64590601716748,
+      "disp_ratio": 21.640308917266125,
+      "onset_gt_dist": 93.31034238751387
+     },
+     "ate_a_cruise": {
+      "+0.00": 682.179189
+     }
+    },
+    "UKF_heading": {
+     "failure": {
+      "final_disp": 629.6411112297277,
+      "true_travel": 150.64593812793035,
+      "disp_ratio": 4.179608949662014,
+      "onset_gt_dist": 94.02165721263933
+     },
+     "ate_a_cruise": {
+      "+0.00": 119.471583
+     }
+    },
+    "FGO_heading": {
+     "failure": {
+      "final_disp": 2509.523727000743,
+      "true_travel": 150.64590601716748,
+      "disp_ratio": 16.658426327993006,
+      "onset_gt_dist": 93.96029646200451
+     },
+     "ate_a_cruise": {
+      "+0.00": 556.610788
+     }
+    }
+   }
+  },
+  "fwdplainc_blank_r3": {
+   "window_s": [
+    30.247,
+    332.081
+   ],
+   "est": {
+    "EKF3": {
+     "failure": {
+      "final_disp": 0.07990915858022783,
+      "true_travel": 150.782251,
+      "disp_ratio": 0.0005299639582925966,
+      "onset_gt_dist": 15.117187
+     },
+     "ate_a_cruise": {
+      "+0.00": 43.540103
+     }
+    },
+    "UKF_baseline": {
+     "failure": {
+      "final_disp": 39319.53468394206,
+      "true_travel": 150.8211113579366,
+      "disp_ratio": 260.70312259287675,
+      "onset_gt_dist": 20.203341021549825
+     },
+     "ate_a_cruise": {
+      "+0.00": 11422.737145
+     }
+    },
+    "FGO_baseline": {
+     "failure": {
+      "final_disp": 40552.364601907655,
+      "true_travel": 150.8170482092559,
+      "disp_ratio": 268.8844867567093,
+      "onset_gt_dist": 18.55082448601095
+     },
+     "ate_a_cruise": {
+      "+0.00": 11694.639017
+     }
+    },
+    "UKF_heading": {
+     "failure": {
+      "final_disp": 27748.302382143334,
+      "true_travel": 150.8211113579366,
+      "disp_ratio": 183.98155359225277,
+      "onset_gt_dist": 20.173331243941714
+     },
+     "ate_a_cruise": {
+      "+0.00": 8502.84526
+     }
+    },
+    "FGO_heading": {
+     "failure": {
+      "final_disp": 28321.50151707706,
+      "true_travel": 150.8170482092559,
+      "disp_ratio": 187.78713582685623,
+      "onset_gt_dist": 18.334312813416542
+     },
+     "ate_a_cruise": {
+      "+0.00": 8328.734168
+     }
+    }
+   }
+  }
+ }
+}

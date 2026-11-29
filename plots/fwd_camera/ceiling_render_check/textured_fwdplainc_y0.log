@@ -1,0 +1,2 @@
+/downward_camera/image: 640x480 rgb8 stamp 0.033000000 -> downward_camera_image.png
+/forward_camera/image: 640x480 mono8 stamp 0.033000000 -> forward_camera_image.png
