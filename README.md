@@ -1,7 +1,8 @@
 # Indoor Drone State Estimation under Degraded Sensing
 
-> **Status:** thesis submitted 20 Nov 2026. The repository is frozen at the `thesis-final` tag. Work after submission,
-> such as the iterated smoother, is exploratory.
+> **Status:** thesis submitted 20 Nov 2026; the submitted state is the `thesis-submitted-2026-11-20` tag. The
+> `thesis-final` tag marks the last commit before the 29 Nov reorganisation and includes exploratory work done after
+> submission, such as the iterated smoother (22 Nov).
 
 Honours thesis project (UNSW) comparing three state estimators for an indoor quadcopter flying without GNSS:
 
